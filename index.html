@@ -5,36 +5,44 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Para Monserratt</title>
-    <meta name="description" content="Un jardín de flores, solo para ti.">
+    <meta name="description" content="Para la mujer más hermosa, inteligente y valiente.">
 
-    <!-- Icono de la pestaña: un tulipán rojo sobre celeste -->
+    <!-- Icono de la pestaña: un tulipán rojo -->
     <link rel="icon"
-        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23cfeefe'/%3E%3Cpath d='M16 30 L16 18' stroke='%234f7f47' stroke-width='2'/%3E%3Cpath d='M16 20 C9 19 8 10 10 5 C12 8 14 8 16 6 C18 8 20 8 22 5 C24 10 23 19 16 20Z' fill='%23d62839'/%3E%3C/svg%3E">
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23f3e9dd'/%3E%3Cpath d='M16 30 L16 18' stroke='%234f7f47' stroke-width='2'/%3E%3Cpath d='M16 20 C9 19 8 10 10 5 C12 8 14 8 16 6 C18 8 20 8 22 5 C24 10 23 19 16 20Z' fill='%23d62839'/%3E%3C/svg%3E">
 
-    <!-- Tarjeta bonita al compartir el link por WhatsApp / Instagram -->
+    <!-- Tarjeta al compartir el link por WhatsApp / Instagram -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="Para ti 🌷">
-    <meta property="og:description" content="Un jardín de flores, solo para ti.">
+    <meta property="og:description" content="Para la mujer más hermosa, inteligente y valiente.">
     <meta property="og:url" content="https://joako1010.github.io/para-monserratt/">
     <meta name="twitter:card" content="summary">
 
+    <!-- Tipografías:
+         · Mrs Saint Delafield → título y firma (manuscrita elegante)
+         · Caveat → la carta (letra a mano, se lee fácil)
+         · Cormorant Garamond → detalles pequeños -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital@0;1&family=Lora:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,600;1,500;1,600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Lora:ital@0;1&family=Mrs+Saint+Delafield&display=swap"
         rel="stylesheet">
 
     <style>
         :root {
-            --sky-top: #a9dcf7;
-            --sky-mid: #d3effc;
-            --sky-bot: #f2fbff;
-            --ink: #23405f;
-            --ink-soft: #4a6784;
-            --accent: #d9577a;
-            --accent-soft: #f6c9d3;
-            --card: rgba(255, 255, 255, .62);
-            --rule: rgba(217, 87, 122, .28);
+            --script: 'Mrs Saint Delafield', 'Great Vibes', cursive;
+            --hand: 'Caveat', 'Segoe Print', cursive;
+            --serif: 'Cormorant Garamond', 'Lora', Georgia, serif;
+
+            --paper-bg: #f3e9dd;
+            --wine: #7a2e43;
+            --rose: #c8506e;
+            --ink: #283a6b;          /* tinta de lápiz pasta azul */
+            --rule: #bcd3ea;         /* líneas del cuaderno */
+            --margin-red: rgba(226, 104, 120, .6);
+
+            --line: 34px;            /* alto de cada renglón */
+            --hand-size: 24px;
         }
 
         * { box-sizing: border-box; }
@@ -42,244 +50,389 @@
 
         body {
             min-height: 100vh;
-            background:
-                radial-gradient(ellipse 40% 12% at 18% 9%, rgba(255,255,255,.85), transparent 70%),
-                radial-gradient(ellipse 32% 9% at 30% 13%, rgba(255,255,255,.7), transparent 70%),
-                radial-gradient(ellipse 38% 11% at 82% 20%, rgba(255,255,255,.8), transparent 70%),
-                radial-gradient(ellipse 28% 8% at 70% 24%, rgba(255,255,255,.6), transparent 70%),
-                linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 45%, var(--sky-bot) 100%);
-            background-attachment: fixed;
             color: var(--ink);
-            font-family: 'Lora', Georgia, 'Times New Roman', serif;
-            padding-inline: 20px;
+            font-family: var(--hand);
+            background-color: var(--paper-bg);
+            background-image:
+                radial-gradient(ellipse 60% 40% at 10% 0%, rgba(255, 255, 255, .55), transparent 70%),
+                radial-gradient(ellipse 50% 35% at 95% 30%, rgba(246, 201, 211, .35), transparent 70%),
+                radial-gradient(ellipse 55% 40% at 0% 75%, rgba(246, 201, 211, .28), transparent 70%),
+                radial-gradient(ellipse 60% 40% at 100% 100%, rgba(255, 255, 255, .45), transparent 70%),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .33 0 0 0 0 .2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            background-attachment: fixed;
             overflow-x: hidden;
         }
 
-        .wrap {
-            max-width: 640px;
-            margin: 0 auto;
-            padding-block: 40px 72px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            position: relative;
-            z-index: 1;
-        }
+        .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
 
-        /* ---------- Ramo ---------- */
-        .garden {
-            width: 100%;
-            max-width: 620px;
-            position: relative;
-        }
-
-        .garden svg { width: 100%; height: auto; display: block; overflow: visible;
-            -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent 100%);
-            mask-image: linear-gradient(180deg, #000 82%, transparent 100%); }
-
-        .flower { cursor: pointer; }
-
-        .pop {
-            transform-box: fill-box;
-            transform-origin: 50% 100%;
-            animation: popIn .9s cubic-bezier(.34, 1.56, .64, 1) both;
-        }
-
-        .sway {
-            transform-box: fill-box;
-            transform-origin: 50% 100%;
-            animation: sway 5.5s ease-in-out infinite;
-            transition: filter .3s;
-        }
-
-        .flower:hover .sway,
-        .flower.picked .sway { filter: brightness(1.08) drop-shadow(0 0 6px rgba(255, 255, 255, .9)); }
-
-        @keyframes popIn {
-            from { transform: scaleY(0); opacity: 0; }
-            to { transform: scaleY(1); opacity: 1; }
-        }
-
-        @keyframes sway {
-            0%, 100% { transform: rotate(-2.5deg); }
-            50% { transform: rotate(2.5deg); }
-        }
-
-        .wing { animation: flap .35s ease-in-out infinite alternate; transform-origin: 0 0; }
-        .wing.r { animation-name: flapR; }
-        @keyframes flap { to { transform: scaleX(.35); } }
-        @keyframes flapR { to { transform: scaleX(.35); } }
-
-        /* pétalos y florcitas que caen */
-        .petal-fall {
+        /* ---------- Flores alrededor de la página ---------- */
+        .corner {
             position: absolute;
-            top: -4%;
+            width: clamp(120px, 21vw, 270px);
+            height: auto;
             pointer-events: none;
-            animation: fall linear infinite;
-            opacity: 0;
+            z-index: 1;
+            filter: drop-shadow(0 4px 6px rgba(80, 50, 30, .15));
         }
+        .corner.tl { top: -8px; left: -8px; }
+        .corner.tr { top: -8px; right: -8px; transform: scaleX(-1); }
+        .corner.bl { bottom: -8px; left: -8px; transform: scaleY(-1); }
+        .corner.br { bottom: -8px; right: -8px; transform: scale(-1, -1); }
 
-        @keyframes fall {
-            0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
-            10% { opacity: .9; }
-            50% { transform: translate(14px, 190px) rotate(120deg); }
-            100% { transform: translate(-6px, 380px) rotate(260deg); opacity: 0; }
+        .vine {
+            position: fixed;
+            top: 0;
+            width: 70px;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 0;
+            display: none;
         }
+        .vine.vl { left: 6px; }
+        .vine.vr { right: 6px; transform: scaleX(-1); }
+        @media (min-width: 1300px) { .vine { display: block; } }
 
-        /* nota que aparece al tocar una flor */
-        .note {
-            min-height: 74px;
-            max-width: 440px;
-            margin: 2px auto 14px;
-            padding: 12px 18px;
+        /* ---------- Encabezado ---------- */
+        header, footer { overflow-x: clip; }
+
+        header {
+            position: relative;
             text-align: center;
-            border-radius: 16px;
-            background: rgba(255, 255, 255, .5);
-            border: 1px dashed var(--rule);
-            transition: opacity .35s, transform .35s;
+            padding: clamp(70px, 9vw, 96px) clamp(20px, 20vw, 250px) clamp(16px, 3vw, 30px);
         }
 
-        .note.swap { opacity: 0; transform: translateY(6px); }
-        .note b {
-            display: block;
-            font-family: 'Playfair Display', serif;
-            font-style: italic;
-            font-weight: 600;
-            color: var(--accent);
-            font-size: 18px;
-            margin-bottom: 2px;
-        }
-        .note span { font-size: 15px; line-height: 1.55; color: var(--ink-soft); }
-
-        .counter { margin: -6px 0 6px; font-size: 13px; color: var(--accent); min-height: 18px; letter-spacing: .03em; }
-
-        /* ---------- Texto ---------- */
         .eyebrow {
-            font-family: 'Cormorant Garamond', 'Lora', serif;
-            letter-spacing: .16em;
+            font-family: var(--serif);
+            letter-spacing: .32em;
             text-transform: uppercase;
-            font-size: 13px;
-            color: var(--ink-soft);
-            margin: 6px 0 6px;
+            font-size: 14px;
+            color: var(--rose);
+            margin: 0 0 6px;
         }
 
         h1 {
-            font-family: 'Playfair Display', Georgia, serif;
-            font-style: italic;
-            font-weight: 600;
-            font-size: clamp(32px, 7vw, 48px);
-            line-height: 1.1;
-            text-align: center;
-            margin: 0 0 4px;
+            font-family: var(--script);
+            font-weight: 400;
+            font-size: clamp(46px, 7.2vw, 96px);
+            line-height: 1.05;
+            color: var(--wine);
+            margin: 0;
+            text-shadow: 0 1px 0 rgba(255, 255, 255, .6);
+        }
+
+        .flourish { display: block; width: min(320px, 70%); margin: 10px auto 0; }
+
+        /* ---------- Distribución: cuaderno a la izquierda, fotos a la derecha ---------- */
+        .layout {
+            position: relative;
+            z-index: 2;
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 10px 24px 40px;
+            display: grid;
+            grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+            grid-template-areas: "letter a" "letter b";
+            column-gap: clamp(32px, 5vw, 64px);
+        }
+
+        /* ---------- Hoja de cuaderno ---------- */
+        .notebook {
+            grid-area: letter;
+            position: relative;
+            --margin: 78px;
+            background-color: #fffdf7;
+            background-image:
+                linear-gradient(90deg, transparent calc(var(--margin) - 2px), var(--margin-red) calc(var(--margin) - 2px), var(--margin-red) var(--margin), transparent var(--margin)),
+                repeating-linear-gradient(180deg, transparent 0, transparent calc(var(--line) - 1px), var(--rule) calc(var(--line) - 1px), var(--rule) var(--line));
+            background-position: 0 0, 0 calc(var(--line) * -0.2);
+            padding: calc(var(--line) * 2) clamp(20px, 3.5vw, 40px) calc(var(--line) * 2) calc(var(--margin) + 16px);
+            border-radius: 3px;
+            box-shadow:
+                0 1px 2px rgba(0, 0, 0, .06),
+                0 22px 40px -22px rgba(70, 45, 25, .5),
+                6px 6px 0 -1px #f7f2e8,
+                6px 6px 0 0 rgba(0, 0, 0, .06);
+            transform: rotate(-0.6deg);
+            font-size: var(--hand-size);
+            font-weight: 500;
+            line-height: var(--line);
             color: var(--ink);
         }
 
-        h1 .heart { color: var(--accent); font-style: normal; display: inline-block; animation: beat 1.6s ease-in-out infinite; }
-        @keyframes beat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.22); } 30% { transform: scale(1); } 45% { transform: scale(1.12); } }
-
-        .date-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            margin: 14px auto 8px;
-            padding: 8px 18px;
-            border: 1px solid var(--rule);
-            border-radius: 999px;
-            font-size: 13px;
-            letter-spacing: .03em;
-            color: var(--accent);
-            background: rgba(255, 255, 255, .6);
-            text-align: center;
+        /* agujeros del cuaderno */
+        .notebook::before {
+            content: "";
+            position: absolute;
+            top: 0; bottom: 0; left: 14px;
+            width: 22px;
+            background: radial-gradient(circle at 50% 50%, #e6d9c7 0 6.5px, rgba(0, 0, 0, .14) 7px, transparent 8.5px) 0 calc(var(--line) * .5) / 22px calc(var(--line) * 2) repeat-y;
         }
 
-        .divider {
+        /* cinta adhesiva */
+        .notebook::after {
+            content: "";
+            position: absolute;
+            top: -15px; left: 42%;
+            width: 130px; height: 32px;
+            background: rgba(246, 180, 196, .62);
+            transform: rotate(-3deg);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, .08);
+            clip-path: polygon(3% 0, 97% 4%, 100% 50%, 96% 100%, 2% 96%, 0 50%);
+        }
+
+        .notebook p { margin: 0 0 var(--line); }
+
+        .nb-date { text-align: right; color: var(--rose); margin: 0 !important; }
+
+        .greeting {
+            font-family: var(--script);
+            font-size: calc(var(--line) * 1.45);
+            line-height: calc(var(--line) * 2);
+            color: var(--wine);
+            font-weight: 400;
+        }
+
+        .signoff { text-align: right; margin-top: var(--line); }
+        .signoff p { margin: 0; }
+        .signoff .from-line {
+            font-family: var(--script);
+            font-size: calc(var(--line) * 1.6);
+            line-height: calc(var(--line) * 2);
+            color: var(--wine);
+            font-weight: 400;
+            padding-right: 12px;
+        }
+
+        /* ---------- Fotos estilo polaroid ---------- */
+        .photos {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            gap: 46px;
+            padding: 30px 0;
+        }
+        .group-a { grid-area: a; }
+        .group-b { grid-area: b; }
+
+        .polaroid {
+            position: relative;
+            width: 86%;
+            max-width: 360px;
+            margin: 0;
+            padding: 12px 12px 0;
+            background: #fffefb;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, .08), 0 16px 30px -16px rgba(70, 45, 25, .55);
+            transform: rotate(var(--rot, 0deg));
+            transition: transform .35s ease;
+        }
+        .polaroid[hidden] { display: none; }
+        .polaroid.left { align-self: flex-start; }
+        .polaroid.right { align-self: flex-end; }
+        .polaroid:hover { transform: rotate(0deg) scale(1.03); z-index: 3; }
+
+        .polaroid .ph {
+            aspect-ratio: 4 / 5;
+            overflow: hidden;
+            background: #ece5da;
+        }
+        .polaroid img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .polaroid figcaption {
+            font-family: var(--hand);
+            font-size: 24px;
+            text-align: center;
+            color: #4a3b48;
+            padding: 6px 4px 10px;
+            min-height: 48px;
+        }
+
+        /* cintas sobre las fotos */
+        .polaroid::before {
+            content: "";
+            position: absolute;
+            width: 92px; height: 26px;
+            background: rgba(255, 255, 255, .55);
+            box-shadow: 0 1px 2px rgba(0, 0, 0, .1);
+            backdrop-filter: blur(1px);
+            z-index: 2;
+        }
+        .polaroid.tape-l::before { top: -10px; left: -18px; transform: rotate(-35deg); }
+        .polaroid.tape-r::before { top: -10px; right: -18px; transform: rotate(35deg); }
+        .polaroid.tape-c::before { top: -13px; left: calc(50% - 46px); transform: rotate(-2deg); background: rgba(246, 180, 196, .6); }
+
+        /* flores-sticker que se pueden tocar */
+        .flower-sticker {
+            position: absolute;
+            z-index: 4;
+            width: 62px; height: 62px;
+            padding: 0;
+            border: 0;
+            background: none;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+            filter: drop-shadow(0 3px 3px rgba(60, 40, 20, .25));
+            animation: bob 4.5s ease-in-out infinite;
+        }
+        .flower-sticker svg { width: 100%; height: 100%; display: block; overflow: visible; }
+        .flower-sticker:hover, .flower-sticker:focus-visible { animation-play-state: paused; transform: scale(1.18); outline: none; }
+        .flower-sticker.seen { filter: drop-shadow(0 0 6px rgba(255, 255, 255, .95)) drop-shadow(0 3px 3px rgba(60, 40, 20, .25)); }
+        .flower-sticker.tr { top: -24px; right: -24px; }
+        .flower-sticker.solo { position: relative; width: 70px; height: 70px; }
+
+        @keyframes bob {
+            0%, 100% { transform: translateY(0) rotate(-4deg); }
+            50% { transform: translateY(-4px) rotate(4deg); }
+        }
+
+        /* grupitos de flores entre las fotos */
+        .bloom { display: flex; align-items: center; gap: 6px; }
+        .bloom.left { align-self: flex-start; margin-left: 8%; }
+        .bloom.right { align-self: flex-end; margin-right: 8%; }
+        .bloom .flower-sticker:nth-child(3) { margin-top: 26px; animation-delay: -2.2s; }
+        .heart-deco { width: 30px; height: auto; transform: rotate(12deg) translateY(-12px); filter: drop-shadow(0 2px 2px rgba(120, 0, 20, .2)); }
+        .bit { position: absolute; width: 30px; height: auto; z-index: 3; filter: drop-shadow(0 2px 2px rgba(60, 40, 20, .25)); }
+        .bit.loose { position: static; width: 22px; transform: translateY(16px); }
+        .polaroid .bit.br { right: -12px; bottom: 30px; transform: rotate(14deg); }
+        .polaroid .bit.bl { left: -12px; bottom: 30px; transform: rotate(-14deg); }
+
+        /* ---------- Mensaje de cada flor ---------- */
+        .note {
+            position: fixed;
+            left: 50%;
+            bottom: max(18px, env(safe-area-inset-bottom));
+            z-index: 20;
+            width: min(92vw, 420px);
+            padding: 14px 44px 14px 20px;
+            background: #fffdf7;
+            border: 1px dashed rgba(200, 80, 110, .45);
+            border-radius: 14px;
+            box-shadow: 0 18px 40px -16px rgba(70, 45, 25, .55);
+            transform: translate(-50%, 140%);
+            opacity: 0;
+            transition: transform .45s cubic-bezier(.34, 1.4, .64, 1), opacity .3s;
+            text-align: center;
+        }
+        .note.show { transform: translate(-50%, 0); opacity: 1; }
+        .note b { display: block; font-family: var(--script); font-weight: 400; font-size: 40px; line-height: 1.1; color: var(--wine); }
+        .note span { display: block; font-family: 'Lora', Georgia, serif; font-size: 15px; line-height: 1.55; color: #4a5470; }
+        .note small { display: block; margin-top: 6px; font-family: var(--hand); font-size: 18px; color: var(--rose); }
+        .note button {
+            position: absolute; top: 6px; right: 8px;
+            width: 32px; height: 32px;
+            border: 0; background: none; cursor: pointer;
+            font-size: 22px; color: #a08a92;
+        }
+
+        /* ---------- Fotos de abajo ---------- */
+        .gallery {
+            position: relative;
+            z-index: 2;
+            max-width: 1100px;
+            margin: 30px auto 0;
+            padding: 20px 24px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 50px 46px;
+        }
+        .gallery .polaroid { width: 290px; align-self: auto; }
+        .gallery .polaroid:nth-child(2) { margin-top: 34px; }
+        .gallery .polaroid:nth-child(4) { margin-top: 20px; }
+
+        .dream .ph.empty {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            padding: 22px;
+            background: repeating-linear-gradient(135deg, #f8f2ea 0 12px, #f4ece2 12px 24px);
+            outline: 2px dashed rgba(200, 80, 110, .45);
+            outline-offset: -12px;
+            text-align: center;
+            color: #b7798a;
+        }
+        .dream .ph.empty svg { width: 52px; height: auto; opacity: .8; }
+        .dream .ph.empty p {
+            margin: 0;
+            font-family: var(--hand);
+            font-size: 23px;
+            line-height: 1.25;
+            color: var(--wine);
+        }
+
+        /* ---------- Botón de la canción ---------- */
+        .music {
+            position: fixed;
+            top: 14px; right: 14px;
+            z-index: 25;
+            width: 54px; height: 54px;
+            padding: 0;
+            border: 3px solid #fffdf7;
+            border-radius: 50%;
+            background: none;
+            cursor: pointer;
+            box-shadow: 0 6px 16px -6px rgba(60, 30, 30, .55);
+            -webkit-tap-highlight-color: transparent;
+        }
+        .music[hidden] { display: none; }
+        .music svg { width: 100%; height: 100%; display: block; border-radius: 50%; }
+        .music.playing svg { animation: spin 4s linear infinite; }
+        .music .note-icon {
+            position: absolute;
+            right: -6px; bottom: -6px;
+            width: 22px; height: 22px;
+            border-radius: 50%;
+            background: #fffdf7;
+            color: var(--rose);
+            font: 600 15px/22px Georgia, serif;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, .15);
+        }
+        .music:not(.playing)::after {
+            content: "";
+            position: absolute;
+            inset: -6px;
+            border-radius: 50%;
+            border: 2px solid rgba(200, 80, 110, .5);
+            animation: ping 2s ease-out infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        @keyframes ping { from { transform: scale(.9); opacity: 1; } to { transform: scale(1.35); opacity: 0; } }
+
+        /* ---------- Pie ---------- */
+        footer {
+            position: relative;
+            min-height: clamp(150px, 20vw, 260px);
             display: flex;
             align-items: center;
-            gap: 10px;
-            margin: 26px auto 28px;
-            color: var(--accent);
-            font-size: 12px;
+            justify-content: center;
+            padding: 40px 20px 60px;
         }
-        .divider::before, .divider::after {
-            content: "";
-            width: 54px;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, var(--accent));
-        }
-        .divider::after { background: linear-gradient(90deg, var(--accent), transparent); }
-
-        /* ---------- Carta ---------- */
-        .letter {
-            width: 100%;
-            background: var(--card);
-            border: 1px solid rgba(255, 255, 255, .9);
-            border-radius: 20px;
-            padding: clamp(24px, 5vw, 44px);
-            box-shadow: 0 10px 40px -18px rgba(35, 64, 95, .35);
-            backdrop-filter: blur(6px);
-            -webkit-backdrop-filter: blur(6px);
-        }
-
-        .letter p {
-            font-size: 17px;
-            line-height: 1.8;
-            color: var(--ink-soft);
-            margin: 0 0 20px;
-        }
-
-        .letter .greeting {
-            font-family: 'Playfair Display', serif;
-            font-style: italic;
-            font-size: 23px;
-            color: var(--ink);
-            margin-bottom: 22px;
-        }
-
-        .dropcap:first-letter {
-            font-family: 'Playfair Display', serif;
-            font-size: 3.1em;
-            line-height: .8;
-            float: left;
-            padding: .05em .08em 0 0;
-            color: var(--accent);
-        }
-
-        .signoff { margin-top: 30px; text-align: right; }
-        .signoff .care-line { font-size: 15px; color: var(--ink-soft); margin: 0; }
-        .signoff .from-line {
-            font-family: 'Playfair Display', serif;
-            font-style: italic;
-            font-size: 24px;
-            color: var(--accent);
-            margin: 2px 0 0;
-        }
-
-        footer {
-            margin-top: 40px;
-            font-size: 12px;
-            letter-spacing: .1em;
+        footer p {
+            margin: 0;
+            font-family: var(--serif);
+            font-size: 13px;
+            letter-spacing: .22em;
             text-transform: uppercase;
-            color: var(--ink-soft);
-            opacity: .75;
-            text-align: center;
+            color: #8a6a6f;
+            position: relative;
+            z-index: 2;
         }
 
         /* ---------- Corazoncitos ---------- */
-        .hearts {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 2;
-            overflow: hidden;
-        }
-
+        .hearts { position: fixed; inset: 0; pointer-events: none; z-index: 15; overflow: hidden; }
         .heart-float {
             position: absolute;
             line-height: 1;
             animation: heartUp var(--dur, 4s) ease-out forwards;
-            text-shadow: 0 1px 2px rgba(35, 64, 95, .15);
+            text-shadow: 0 1px 2px rgba(80, 40, 40, .15);
         }
-
         @keyframes heartUp {
             0% { transform: translate(0, 0) scale(.3) rotate(0deg); opacity: 0; }
             15% { opacity: .95; transform: translate(calc(var(--dx) * .3), -15px) scale(1) rotate(calc(var(--rot) * .3)); }
@@ -287,43 +440,58 @@
             100% { transform: translate(var(--dx), var(--dy)) scale(.6) rotate(var(--rot)); opacity: 0; }
         }
 
+        /* ---------- Celular / pantallas angostas ---------- */
+        @media (max-width: 860px) {
+            :root { --line: 30px; --hand-size: 21px; }
+            .layout {
+                grid-template-columns: minmax(0, 1fr);
+                grid-template-areas: "a" "letter" "b";
+                padding-inline: 14px;
+            }
+            .notebook { --margin: 50px; transform: none; padding-right: 16px; }
+            .notebook::before { left: 6px; width: 18px; background-size: 18px calc(var(--line) * 2); }
+            .photos {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 26px 18px;
+                align-items: center;
+                justify-items: center;
+                padding: 26px 14px 40px;
+            }
+            .photos > * { order: var(--mo, 0); }
+            .polaroid { width: 100%; padding: 8px 8px 0; }
+            .polaroid.left, .polaroid.right, .bloom.left, .bloom.right { align-self: auto; margin: 0; }
+            .polaroid figcaption { font-size: 19px; min-height: 38px; }
+            .flower-sticker { width: 50px; height: 50px; }
+            .flower-sticker.solo { width: 48px; height: 48px; }
+            .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 34px 18px; padding: 10px 14px; overflow-x: clip; }
+            .gallery .polaroid { width: 100%; margin-top: 0 !important; }
+            .gallery .dream { grid-column: 1 / -1; width: 66%; justify-self: center; }
+            .dream .ph.empty p { font-size: 20px; }
+            .music { width: 46px; height: 46px; top: 10px; right: 10px; }
+            .bit.loose { display: none; }
+            .layout { overflow-x: clip; }
+            .flower-sticker.tr { top: -18px; right: -14px; }
+
+        }
+
         @media (max-width: 420px) {
-            .letter p { font-size: 16px; }
+            header { padding-inline: 18px; padding-top: 96px; }
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .sway, .pop, .petal-fall, .wing, h1 .heart { animation: none !important; }
+            .flower-sticker, .heart-float, .music svg, .music::after { animation: none !important; }
             .hearts { display: none; }
         }
     </style>
 </head>
 
 <body>
-    <div class="hearts" aria-hidden="true"></div>
-
-    <div class="wrap">
-
-        <div class="garden">
-            
-<svg viewBox="0 0 600 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Un jardín con rosas, tulipanes de colores, margaritas, lirios, girasoles y paniculata">
-
-<defs>
-  <linearGradient id="lilyGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="-46">
+    <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false"><defs><linearGradient id="lilyGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="-46">
     <stop offset="0" stop-color="#c2255c"/>
     <stop offset=".55" stop-color="#f06595"/>
     <stop offset="1" stop-color="#fff0f5"/>
-  </linearGradient>
-  <linearGradient id="edgeFade" x1="0" x2="1" y1="0" y2="0">
-    <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".07" stop-color="#fff"/>
-    <stop offset=".93" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
-  </linearGradient>
-  <mask id="groundMask" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="380"><rect width="600" height="380" fill="url(#edgeFade)"/></mask>
-  <radialGradient id="halo" cx="50%" cy="45%" r="55%">
-    <stop offset="0" stop-color="#ffffff" stop-opacity=".75"/>
-    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
-  </radialGradient>
-  
-<g id="sunflower">
+  </linearGradient><g id="sunflower">
   <g fill="#e39a0c"><ellipse cx="0" cy="-27" rx="7" ry="19" transform="rotate(12.9)"/><ellipse cx="0" cy="-27" rx="7" ry="19" transform="rotate(38.6)"/><ellipse cx="0" cy="-27" rx="7" ry="19" transform="rotate(64.3)"/><ellipse cx="0" cy="-27" rx="7" ry="19" transform="rotate(90.0)"/><ellipse cx="0" cy="-27" rx="7" ry="19" transform="rotate(115.7)"/><ellipse cx="0" cy="-27" rx="7" ry="19" transform="rotate(141.4)"/><ellipse cx="0" cy="-27" rx="7" ry="19" transform="rotate(167.1)"/><ellipse cx="0" cy="-27" rx="7" ry="19" transform="rotate(192.9)"/><ellipse cx="0" cy="-27" rx="7" ry="19" transform="rotate(218.6)"/><ellipse cx="0" cy="-27" rx="7" ry="19" transform="rotate(244.3)"/><ellipse cx="0" cy="-27" rx="7" ry="19" transform="rotate(270.0)"/><ellipse cx="0" cy="-27" rx="7" ry="19" transform="rotate(295.7)"/><ellipse cx="0" cy="-27" rx="7" ry="19" transform="rotate(321.4)"/><ellipse cx="0" cy="-27" rx="7" ry="19" transform="rotate(347.1)"/></g>
   <g fill="#f9c41f"><ellipse cx="0" cy="-26" rx="6.5" ry="20" transform="rotate(0.0)"/><ellipse cx="0" cy="-26" rx="6.5" ry="20" transform="rotate(25.7)"/><ellipse cx="0" cy="-26" rx="6.5" ry="20" transform="rotate(51.4)"/><ellipse cx="0" cy="-26" rx="6.5" ry="20" transform="rotate(77.1)"/><ellipse cx="0" cy="-26" rx="6.5" ry="20" transform="rotate(102.9)"/><ellipse cx="0" cy="-26" rx="6.5" ry="20" transform="rotate(128.6)"/><ellipse cx="0" cy="-26" rx="6.5" ry="20" transform="rotate(154.3)"/><ellipse cx="0" cy="-26" rx="6.5" ry="20" transform="rotate(180.0)"/><ellipse cx="0" cy="-26" rx="6.5" ry="20" transform="rotate(205.7)"/><ellipse cx="0" cy="-26" rx="6.5" ry="20" transform="rotate(231.4)"/><ellipse cx="0" cy="-26" rx="6.5" ry="20" transform="rotate(257.1)"/><ellipse cx="0" cy="-26" rx="6.5" ry="20" transform="rotate(282.9)"/><ellipse cx="0" cy="-26" rx="6.5" ry="20" transform="rotate(308.6)"/><ellipse cx="0" cy="-26" rx="6.5" ry="20" transform="rotate(334.3)"/></g>
   <circle r="18" fill="#6e4520"/>
@@ -348,95 +516,172 @@
   <path d="M0,0 C10,-9 32,-9 46,0 C32,9 10,9 0,0Z" fill="#5f9a57"/>
   <path d="M2,0 L42,0" stroke="#467a40" stroke-width="1"/>
 </g>
-</defs>
-  <ellipse cx="300" cy="200" rx="300" ry="190" fill="url(#halo)"/>
-  <circle cx="540" cy="40" r="26" fill="#fff6c9" opacity=".9"/>
-  <circle cx="540" cy="40" r="40" fill="#fff6c9" opacity=".35"/>
-  <!-- loma de atrás -->
-  <g mask="url(#groundMask)"><path d="M0,300 Q150,282 300,294 T600,290 L600,380 L0,380Z" fill="#9fd07f"/>
-  <g stroke="#86bf66" stroke-width="1.6" stroke-linecap="round" fill="none"><path d="M-2,300 q-0.7,-3.9 3.0,-7.7"/><path d="M6,300 q0.3,-4.6 3.1,-9.1"/><path d="M19,301 q-1.3,-6.0 -0.7,-12.0"/><path d="M25,301 q2.7,-6.1 -2.8,-12.2"/><path d="M32,302 q-1.6,-3.8 -0.1,-7.6"/><path d="M43,302 q-3.0,-3.9 -0.6,-7.8"/><path d="M51,303 q2.7,-5.0 1.5,-10.0"/><path d="M60,303 q1.1,-5.2 -3.6,-10.3"/><path d="M71,303 q2.2,-5.7 2.4,-11.5"/><path d="M76,304 q-2.4,-4.4 1.1,-8.8"/><path d="M83,304 q-1.7,-3.2 -2.7,-6.5"/><path d="M93,304 q-3.0,-3.2 -2.8,-6.4"/><path d="M100,304 q-2.8,-4.3 3.0,-8.5"/><path d="M112,305 q-1.5,-3.5 -1.2,-7.0"/><path d="M119,305 q2.1,-3.4 3.9,-6.9"/><path d="M128,305 q-2.5,-4.7 -3.2,-9.4"/><path d="M136,305 q2.0,-3.9 -2.7,-7.9"/><path d="M143,305 q0.2,-6.3 -2.8,-12.7"/><path d="M155,305 q0.2,-3.1 3.8,-6.2"/><path d="M165,305 q-1.4,-5.4 -1.1,-10.9"/><path d="M169,305 q0.2,-5.7 2.2,-11.4"/><path d="M179,305 q1.9,-3.8 3.9,-7.6"/><path d="M191,305 q1.9,-5.8 1.9,-11.6"/><path d="M196,304 q-0.9,-4.8 -3.8,-9.6"/><path d="M203,304 q-1.4,-4.0 1.5,-8.0"/><path d="M217,304 q2.6,-4.6 3.9,-9.1"/><path d="M226,303 q-1.7,-4.3 -2.2,-8.6"/><path d="M230,303 q0.7,-3.7 3.2,-7.4"/><path d="M242,303 q0.9,-4.7 2.4,-9.4"/><path d="M246,303 q2.5,-5.3 2.3,-10.6"/><path d="M259,302 q-1.9,-4.7 2.3,-9.3"/><path d="M265,302 q2.8,-5.8 -0.8,-11.6"/><path d="M274,301 q1.3,-6.3 -2.6,-12.6"/><path d="M281,301 q2.4,-3.5 2.5,-7.1"/><path d="M289,300 q2.9,-5.9 1.3,-11.8"/><path d="M299,300 q-2.2,-4.9 -3.9,-9.8"/><path d="M311,299 q0.2,-5.3 3.5,-10.5"/><path d="M317,299 q2.0,-6.1 -2.3,-12.1"/><path d="M324,299 q-1.6,-4.0 0.7,-8.1"/><path d="M333,298 q-2.2,-4.5 3.3,-8.9"/><path d="M342,298 q0.5,-4.6 3.2,-9.2"/><path d="M351,297 q0.0,-6.2 0.3,-12.4"/><path d="M360,297 q-0.4,-3.1 -2.5,-6.1"/><path d="M366,297 q-2.0,-5.8 -0.2,-11.6"/><path d="M378,296 q-1.0,-4.9 0.1,-9.9"/><path d="M386,296 q-2.4,-5.7 0.5,-11.5"/><path d="M393,296 q1.6,-4.0 0.1,-7.9"/><path d="M403,296 q2.5,-5.7 -0.5,-11.3"/><path d="M412,295 q0.1,-4.8 1.5,-9.5"/><path d="M420,295 q-0.1,-4.9 3.5,-9.7"/><path d="M430,295 q2.7,-6.1 -1.9,-12.1"/><path d="M437,295 q2.0,-6.3 -2.9,-12.6"/><path d="M443,295 q-2.6,-4.5 -2.1,-9.1"/><path d="M452,295 q1.7,-5.3 3.2,-10.7"/><path d="M461,295 q1.0,-5.5 -2.9,-11.0"/><path d="M474,295 q-1.7,-6.4 3.6,-12.8"/><path d="M479,295 q2.9,-4.7 2.7,-9.4"/><path d="M487,295 q0.1,-4.5 -1.3,-9.0"/><path d="M495,296 q1.3,-4.1 -3.8,-8.2"/><path d="M506,296 q-2.9,-4.5 -1.3,-9.1"/><path d="M515,296 q-2.6,-4.8 3.9,-9.6"/><path d="M525,297 q-2.4,-6.4 -1.9,-12.8"/><path d="M529,297 q-1.4,-5.7 -3.0,-11.5"/><path d="M540,297 q1.9,-6.2 -1.9,-12.4"/><path d="M546,297 q0.4,-6.2 1.6,-12.4"/><path d="M555,298 q1.1,-3.2 -0.6,-6.4"/><path d="M563,298 q0.8,-6.3 2.4,-12.6"/><path d="M572,299 q-2.6,-6.0 2.9,-12.0"/><path d="M583,299 q0.3,-4.2 3.4,-8.4"/><path d="M590,300 q0.2,-3.5 -2.1,-6.9"/></g></g>
-  <g class="flower" data-name="Paniculata" data-msg="Sus florcitas son pequeñitas, pero juntas lo llenan todo. Así me pasa contigo: son tus detalles chiquititos los que me sacan una sonrisa cada día." transform="translate(48,302)"><g class="pop" style="animation-delay:0.16s"><g class="sway" style="animation-delay:-0.5s;animation-duration:4.9s"><path d="M0,0 Q-6,-23 -14,-20" stroke="#7fa874" stroke-width="1.2" fill="none"/><use href="#gyp" transform="translate(-14,-46) scale(0.9)"/><path d="M0,0 Q0,-31 0,-35" stroke="#7fa874" stroke-width="1.2" fill="none"/><use href="#gyp" transform="translate(0,-62) scale(0.9)"/><path d="M0,0 Q5,-25 13,-24" stroke="#7fa874" stroke-width="1.2" fill="none"/><use href="#gyp" transform="translate(13,-51) scale(0.9)"/></g></g></g>
-<g class="flower" data-name="Girasol" data-msg="Significa lealtad y alegría. Contigo hasta los días nublados tienen sol." transform="translate(150,300)"><g class="pop" style="animation-delay:0.22s"><g class="sway" style="animation-delay:-1.6s;animation-duration:5.2s"><path d="M0,0 Q-5.4,-94 0,-188" stroke="#4f7f47" stroke-width="3.6" fill="none" stroke-linecap="round"/><use href="#leaf" transform="translate(0,-53) rotate(-35) scale(1.02)"/><use href="#leaf" transform="translate(0,-94) scale(-1,1) rotate(-35) scale(0.92)"/><use href="#sunflower" transform="translate(0,-188) scale(0.95)"/></g></g></g>
-<g class="flower" data-name="Girasol" data-msg="Los girasoles siempre buscan el sol. Yo, sin darme cuenta, siempre te busco a ti. 🌻" transform="translate(452,298)"><g class="pop" style="animation-delay:0.28s"><g class="sway" style="animation-delay:-2.5s;animation-duration:4.9s"><path d="M0,0 Q3.1,-104 0,-208" stroke="#4f7f47" stroke-width="4.0" fill="none" stroke-linecap="round"/><use href="#leaf" transform="translate(0,-61) rotate(-35) scale(1.07)"/><use href="#leaf" transform="translate(0,-107) scale(-1,1) rotate(-35) scale(0.96)"/><use href="#sunflower" transform="translate(0,-208) scale(1.05)"/></g></g></g>
-<g class="flower" data-name="Paniculata" data-msg="Es la flor que hace especial cualquier ramo. Tú haces eso con mis días: hasta los más normales se ponen lindos cuando hablo contigo." transform="translate(560,302)"><g class="pop" style="animation-delay:0.34s"><g class="sway" style="animation-delay:-1.7s;animation-duration:4.5s"><path d="M0,0 Q-6,-22 -14,-18" stroke="#7fa874" stroke-width="1.2" fill="none"/><use href="#gyp" transform="translate(-14,-45) scale(0.9)"/><path d="M0,0 Q0,-30 0,-33" stroke="#7fa874" stroke-width="1.2" fill="none"/><use href="#gyp" transform="translate(0,-60) scale(0.9)"/><path d="M0,0 Q5,-25 13,-22" stroke="#7fa874" stroke-width="1.2" fill="none"/><use href="#gyp" transform="translate(13,-49) scale(0.9)"/></g></g></g>
 
-  <g class="flower" data-name="Tulipán rojo" data-msg="Es un amor especial, de esos que no se parecen a ningún otro. Así es lo que siento por ti, preciosa. 🌷" transform="translate(88,322)"><g class="pop" style="animation-delay:0.40s"><g class="sway" style="animation-delay:-3.7s;animation-duration:5.8s"><path d="M0,0 Q-3.0,-50 0,-100" stroke="#4f7f47" stroke-width="3.8" fill="none" stroke-linecap="round"/><use href="#leaf" transform="translate(0,-25) rotate(-35) scale(0.80)"/><use href="#leaf" transform="translate(0,-47) scale(-1,1) rotate(-35) scale(0.72)"/><use href="#tulip" style="color:#d62839" transform="translate(0,-100) scale(1)"/></g></g></g>
-<g class="flower" data-name="Rosa blanca" data-msg="Es pura ternura. Como esas canciones que te escribo a escondidas en las noches, cuando no puedo dejar de pensar en ti. 🤍" transform="translate(210,320)"><g class="pop" style="animation-delay:0.46s"><g class="sway" style="animation-delay:-4.7s;animation-duration:4.7s"><path d="M0,0 Q-3.7,-63 0,-126" stroke="#4f7f47" stroke-width="3.8" fill="none" stroke-linecap="round"/><use href="#leaf" transform="translate(0,-40) rotate(-35) scale(0.86)"/><use href="#leaf" transform="translate(0,-68) scale(-1,1) rotate(-35) scale(0.78)"/><use href="#rose" style="color:#fbfbf8" transform="translate(0,-126) scale(1.4)"/></g></g></g>
-<g class="flower" data-name="Lirio rosado" data-msg="Es dulzura y alegría. Como cuando sueño contigo cosas tan lindas que solo deseo que el tiempo se detenga ahí, contigo. ✨" transform="translate(300,318)"><g class="pop" style="animation-delay:0.52s"><g class="sway" style="animation-delay:-2.5s;animation-duration:6.4s"><path d="M0,0 Q3.8,-75 0,-150" stroke="#4f7f47" stroke-width="3.6" fill="none" stroke-linecap="round"/><use href="#leaf" transform="translate(0,-47) rotate(-35) scale(0.93)"/><use href="#leaf" transform="translate(0,-80) scale(-1,1) rotate(-35) scale(0.83)"/><use href="#lily" transform="translate(0,-150) scale(0.95)"/></g></g></g>
-<g class="flower" data-name="Rosa roja" data-msg="La flor del amor, la más clásica de todas. Porque hay cosas que no necesitan reinventarse: te quiero. 🌹" transform="translate(388,320)"><g class="pop" style="animation-delay:0.58s"><g class="sway" style="animation-delay:-3.4s;animation-duration:6.8s"><path d="M0,0 Q-1.3,-64 0,-128" stroke="#4f7f47" stroke-width="3.8" fill="none" stroke-linecap="round"/><use href="#leaf" transform="translate(0,-42) rotate(-35) scale(0.87)"/><use href="#leaf" transform="translate(0,-70) scale(-1,1) rotate(-35) scale(0.78)"/><use href="#rose" style="color:#c8102e" transform="translate(0,-128) scale(1.4)"/></g></g></g>
-<g class="flower" data-name="Tulipán morado" data-msg="El morado es el color de la realeza. Para que sepas que te mereces que te traten como reina. 👑" transform="translate(522,324)"><g class="pop" style="animation-delay:0.64s"><g class="sway" style="animation-delay:-3.5s;animation-duration:6.0s"><path d="M0,0 Q-1.9,-52 0,-104" stroke="#4f7f47" stroke-width="3.8" fill="none" stroke-linecap="round"/><use href="#leaf" transform="translate(0,-39) rotate(-35) scale(0.81)"/><use href="#leaf" transform="translate(0,-62) scale(-1,1) rotate(-35) scale(0.73)"/><use href="#tulip" style="color:#9b5de5" transform="translate(0,-104) scale(1)"/></g></g></g>
+<g id="mini"><g fill="currentColor" stroke="#000" stroke-opacity=".08" stroke-width=".6">
+  <circle cx="0" cy="-5.6" r="5"/><circle cx="5.3" cy="-1.7" r="5"/><circle cx="3.3" cy="4.5" r="5"/>
+  <circle cx="-3.3" cy="4.5" r="5"/><circle cx="-5.3" cy="-1.7" r="5"/></g>
+  <circle r="3" fill="#f4c430"/><circle r="3" fill="none" stroke="#d99a16" stroke-width=".8" stroke-dasharray="1 1.2"/></g>
+<g id="heart">
+  <path d="M0,11 C-17,0 -14,-15 -5,-14 C-2,-13.6 0,-11 0,-8.5 C0,-11 2,-13.6 5,-14 C14,-15 17,0 0,11Z" fill="#c8102e"/>
+  <path d="M-8,-9 C-11,-7 -11,-3 -9,0" stroke="#fff" stroke-opacity=".45" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+</g></defs></svg>
+    <div class="hearts" aria-hidden="true"></div>
 
-  <!-- loma de adelante -->
-  <g mask="url(#groundMask)"><path d="M0,338 Q200,322 360,340 T600,332 L600,380 L0,380Z" fill="#7cbb5f"/>
-  <g stroke="#62a248" stroke-width="1.6" stroke-linecap="round" fill="none"><path d="M-1,340 q-2.7,-4.2 -3.0,-8.4"/><path d="M4,340 q-1.5,-5.6 -2.7,-11.2"/><path d="M11,341 q2.2,-5.9 1.4,-11.9"/><path d="M19,341 q-1.2,-3.8 -0.3,-7.7"/><path d="M25,342 q-1.4,-4.6 3.7,-9.1"/><path d="M36,342 q-1.5,-4.9 3.7,-9.8"/><path d="M39,342 q-3.0,-4.2 -0.9,-8.5"/><path d="M47,343 q-1.8,-4.8 0.0,-9.5"/><path d="M50,343 q-2.5,-3.9 -0.8,-7.8"/><path d="M57,343 q-1.2,-3.1 -2.1,-6.2"/><path d="M67,344 q1.5,-4.9 1.3,-9.7"/><path d="M75,344 q-0.7,-6.1 -1.4,-12.2"/><path d="M83,345 q1.3,-3.5 1.1,-7.0"/><path d="M84,345 q2.4,-5.9 1.0,-11.8"/><path d="M95,345 q-2.2,-5.8 0.2,-11.7"/><path d="M100,345 q1.8,-5.9 2.6,-11.8"/><path d="M107,345 q1.1,-6.1 1.5,-12.2"/><path d="M112,346 q-2.2,-3.1 -1.1,-6.2"/><path d="M118,346 q0.4,-5.9 1.0,-11.9"/><path d="M127,346 q-0.1,-5.4 -4.0,-10.8"/><path d="M135,346 q0.0,-5.6 0.3,-11.2"/><path d="M141,346 q1.4,-3.2 -2.0,-6.5"/><path d="M144,346 q1.4,-3.9 -2.4,-7.9"/><path d="M155,346 q-0.0,-6.4 -0.9,-12.8"/><path d="M160,346 q1.6,-5.4 0.9,-10.8"/><path d="M168,346 q-2.1,-3.3 -2.0,-6.5"/><path d="M175,346 q0.4,-4.1 -3.9,-8.1"/><path d="M177,346 q1.0,-3.9 1.5,-7.9"/><path d="M188,346 q0.1,-4.0 -0.3,-8.0"/><path d="M193,345 q2.4,-3.4 -2.4,-6.8"/><path d="M203,345 q-2.9,-6.3 -0.3,-12.6"/><path d="M209,345 q-0.3,-6.4 -1.9,-12.8"/><path d="M212,345 q-1.7,-6.3 0.7,-12.6"/><path d="M218,345 q2.7,-4.8 -2.9,-9.7"/><path d="M229,344 q2.3,-4.8 1.6,-9.6"/><path d="M232,344 q-0.1,-6.1 -3.8,-12.3"/><path d="M237,344 q-0.3,-4.7 -1.6,-9.4"/><path d="M245,343 q-1.1,-4.2 2.7,-8.4"/><path d="M250,343 q2.0,-5.6 -3.0,-11.3"/><path d="M263,342 q2.4,-5.5 -1.7,-11.0"/><path d="M266,342 q3.0,-4.4 0.7,-8.8"/><path d="M272,342 q-1.3,-4.5 -3.6,-9.0"/><path d="M278,341 q-1.3,-5.9 3.5,-11.8"/><path d="M285,341 q0.1,-3.9 -2.5,-7.9"/><path d="M293,340 q2.3,-6.3 2.5,-12.7"/><path d="M301,340 q2.6,-6.2 0.4,-12.4"/><path d="M308,339 q1.4,-3.2 -0.4,-6.3"/><path d="M315,339 q-1.3,-5.3 -3.6,-10.5"/><path d="M323,338 q-0.2,-3.4 -1.3,-6.9"/><path d="M325,338 q2.9,-5.6 -1.9,-11.2"/><path d="M334,338 q0.3,-4.1 -0.8,-8.1"/><path d="M338,338 q-1.8,-3.6 3.2,-7.1"/><path d="M347,337 q2.4,-3.8 4.0,-7.5"/><path d="M353,337 q-1.8,-3.5 -3.3,-7.0"/><path d="M359,336 q-1.6,-3.3 -1.9,-6.6"/><path d="M367,336 q1.5,-6.1 -0.7,-12.2"/><path d="M373,336 q-0.7,-4.8 -1.3,-9.7"/><path d="M377,336 q2.8,-4.0 -3.0,-7.9"/><path d="M387,335 q2.2,-5.2 -2.3,-10.4"/><path d="M392,335 q-0.6,-3.9 -0.4,-7.7"/><path d="M403,335 q2.2,-6.0 -3.8,-11.9"/><path d="M404,335 q2.4,-5.5 -0.2,-11.0"/><path d="M414,334 q-0.7,-3.0 3.4,-6.0"/><path d="M422,334 q2.8,-6.0 -2.0,-12.0"/><path d="M424,334 q0.1,-3.5 1.5,-7.1"/><path d="M436,334 q0.9,-5.5 2.1,-11.1"/><path d="M440,334 q-2.8,-4.9 2.3,-9.9"/><path d="M445,334 q0.9,-6.2 -1.6,-12.4"/><path d="M451,334 q0.8,-3.9 1.6,-7.8"/><path d="M458,334 q0.1,-3.2 0.7,-6.5"/><path d="M466,334 q0.6,-3.8 -3.9,-7.6"/><path d="M472,334 q2.8,-4.6 1.2,-9.2"/><path d="M482,334 q-1.6,-4.7 -2.0,-9.3"/><path d="M489,335 q-1.2,-5.5 -3.8,-10.9"/><path d="M493,335 q-0.5,-5.4 -1.9,-10.7"/><path d="M501,335 q-1.6,-6.2 -3.7,-12.5"/><path d="M506,335 q1.1,-4.5 -2.4,-8.9"/><path d="M515,335 q0.0,-5.6 -2.4,-11.2"/><path d="M523,336 q1.9,-4.1 -2.2,-8.2"/><path d="M525,336 q-1.2,-5.7 3.6,-11.3"/><path d="M533,336 q-1.7,-3.7 -0.7,-7.3"/><path d="M541,337 q-2.1,-6.3 -0.9,-12.6"/><path d="M545,337 q-2.1,-6.4 -3.6,-12.8"/><path d="M551,337 q2.4,-4.4 3.1,-8.8"/><path d="M561,338 q2.6,-6.5 -1.4,-13.0"/><path d="M565,338 q1.5,-6.3 -3.7,-12.6"/><path d="M574,339 q-0.8,-4.3 -1.3,-8.7"/><path d="M578,339 q-1.3,-3.0 -1.2,-6.0"/><path d="M589,340 q2.8,-3.4 -2.3,-6.9"/><path d="M592,340 q1.9,-5.9 -0.5,-11.8"/></g></g>
-  <g class="flower" data-name="Margarita" data-msg="Eres divina" transform="translate(40,348)"><g class="pop" style="animation-delay:0.70s"><g class="sway" style="animation-delay:-1.9s;animation-duration:6.6s"><path d="M0,0 Q-5.4,-30 0,-60" stroke="#4f7f47" stroke-width="3.6" fill="none" stroke-linecap="round"/><use href="#leaf" transform="translate(0,-19) rotate(-35) scale(0.70)"/><use href="#leaf" transform="translate(0,-11) scale(-1,1) rotate(-30) scale(0.56)"/><use href="#daisy" transform="translate(0,-60) scale(0.95)"/></g></g></g>
-<g class="flower" data-name="Tulipán rosado" data-msg="Tienes la resilencia para salir adelante" transform="translate(142,350)"><g class="pop" style="animation-delay:0.76s"><g class="sway" style="animation-delay:-4.5s;animation-duration:4.6s"><path d="M0,0 Q-3.7,-35 0,-70" stroke="#4f7f47" stroke-width="3.3" fill="none" stroke-linecap="round"/><use href="#leaf" transform="translate(0,-21) rotate(-35) scale(0.73)"/><use href="#leaf" transform="translate(0,-13) scale(-1,1) rotate(-30) scale(0.58)"/><use href="#tulip" style="color:#f48fb1" transform="translate(0,-70) scale(0.85)"/></g></g></g>
-<g class="flower" data-name="Tulipán blanco" data-msg="Eres divertida" transform="translate(250,350)"><g class="pop" style="animation-delay:0.82s"><g class="sway" style="animation-delay:-3.8s;animation-duration:4.6s"><path d="M0,0 Q-1.1,-33 0,-66" stroke="#4f7f47" stroke-width="3.3" fill="none" stroke-linecap="round"/><use href="#leaf" transform="translate(0,-25) rotate(-35) scale(0.72)"/><use href="#leaf" transform="translate(0,-17) scale(-1,1) rotate(-30) scale(0.57)"/><use href="#tulip" style="color:#fbfaf3" transform="translate(0,-66) scale(0.85)"/></g></g></g>
-<g class="flower" data-name="Paniculata" data-msg="Eres inteligente" transform="translate(304,354)"><g class="pop" style="animation-delay:0.88s"><g class="sway" style="animation-delay:-0.2s;animation-duration:4.6s"><path d="M0,0 Q-6,-11 -14,0" stroke="#7fa874" stroke-width="1.2" fill="none"/><use href="#gyp" transform="translate(-14,-22) scale(0.765)"/><path d="M0,0 Q0,-15 0,-7" stroke="#7fa874" stroke-width="1.2" fill="none"/><use href="#gyp" transform="translate(0,-30) scale(0.765)"/><path d="M0,0 Q5,-12 13,-2" stroke="#7fa874" stroke-width="1.2" fill="none"/><use href="#gyp" transform="translate(13,-25) scale(0.765)"/></g></g></g>
-<g class="flower" data-name="Margarita" data-msg="Tienes una personalidad única" transform="translate(352,348)"><g class="pop" style="animation-delay:0.94s"><g class="sway" style="animation-delay:-3.7s;animation-duration:6.6s"><path d="M0,0 Q5.0,-31 0,-62" stroke="#4f7f47" stroke-width="3.6" fill="none" stroke-linecap="round"/><use href="#leaf" transform="translate(0,-18) rotate(-35) scale(0.71)"/><use href="#leaf" transform="translate(0,-10) scale(-1,1) rotate(-30) scale(0.56)"/><use href="#daisy" transform="translate(0,-62) scale(0.95)"/></g></g></g>
-<g class="flower" data-name="Rosa blanca" data-msg="Tienes un corazón enorme" transform="translate(448,350)"><g class="pop" style="animation-delay:1.00s"><g class="sway" style="animation-delay:-4.8s;animation-duration:5.9s"><path d="M0,0 Q-1.9,-33 0,-66" stroke="#4f7f47" stroke-width="3.2" fill="none" stroke-linecap="round"/><use href="#leaf" transform="translate(0,-19) rotate(-35) scale(0.72)"/><use href="#leaf" transform="translate(0,-11) scale(-1,1) rotate(-30) scale(0.57)"/><use href="#rose" style="color:#fbfbf8" transform="translate(0,-66) scale(1.1199999999999999)"/></g></g></g>
-<g class="flower" data-name="Margarita" data-msg="Eres hermosa desde lo sencillo hasta lo complejo" transform="translate(560,348)"><g class="pop" style="animation-delay:1.06s"><g class="sway" style="animation-delay:-1.6s;animation-duration:5.1s"><path d="M0,0 Q-2.9,-30 0,-60" stroke="#4f7f47" stroke-width="3.6" fill="none" stroke-linecap="round"/><use href="#leaf" transform="translate(0,-21) rotate(-35) scale(0.70)"/><use href="#leaf" transform="translate(0,-13) scale(-1,1) rotate(-30) scale(0.56)"/><use href="#daisy" transform="translate(0,-60) scale(0.95)"/></g></g></g>
+    <!-- 🎵 Canción: sube el archivo al repositorio con el nombre "cancion.mp3" -->
+    <audio id="song" src="cancion.mp3" loop preload="auto"></audio>
+    <button class="music" id="music" type="button" aria-label="Reproducir canción" aria-pressed="false">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+            <circle cx="20" cy="20" r="19" fill="#2b2326"/>
+            <circle cx="20" cy="20" r="14" fill="none" stroke="#4a3d42" stroke-width="1"/>
+            <circle cx="20" cy="20" r="10" fill="none" stroke="#4a3d42" stroke-width="1"/>
+            <circle cx="20" cy="20" r="6.5" fill="#c8506e"/>
+            <circle cx="20" cy="20" r="1.6" fill="#fffdf7"/>
+        </svg>
+        <span class="note-icon">♪</span>
+    </button>
+    <svg class="vine vl" viewBox="0 0 70 900" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M35,-10 C12,50 58,110 35,170 C12,230 58,290 35,350 C12,410 58,470 35,530 C12,590 58,650 35,710 C12,770 58,830 35,890 C12,950 58,1010 35,1070" stroke="#5f9a57" stroke-width="2.4" fill="none" stroke-linecap="round"/><use href="#leaf" transform="translate(35,62) rotate(30) scale(0.55)"/><use href="#leaf" transform="translate(35,22) rotate(-25) scale(0.45)"/><use href="#mini" style="color:#f48fb1" transform="translate(43,40) rotate(0) scale(1.15)"/><use href="#leaf" transform="translate(35,152) rotate(150) scale(0.55)"/><use href="#leaf" transform="translate(35,112) rotate(205) scale(0.45)"/><use href="#daisy" transform="translate(27,130) rotate(0) scale(0.75)"/><use href="#heart" transform="translate(51,176) rotate(-15) scale(0.45)"/><use href="#leaf" transform="translate(35,242) rotate(30) scale(0.55)"/><use href="#leaf" transform="translate(35,202) rotate(-25) scale(0.45)"/><use href="#rose" style="color:#fbfbf8" transform="translate(43,220) rotate(50) scale(0.95)"/><use href="#leaf" transform="translate(35,332) rotate(150) scale(0.55)"/><use href="#leaf" transform="translate(35,292) rotate(205) scale(0.45)"/><use href="#mini" style="color:#cdb4f5" transform="translate(27,310) rotate(51) scale(1.15)"/><use href="#leaf" transform="translate(35,422) rotate(30) scale(0.55)"/><use href="#leaf" transform="translate(35,382) rotate(-25) scale(0.45)"/><use href="#tulip" style="color:#d62839" transform="translate(43,414) rotate(12) scale(0.6)"/><use href="#heart" transform="translate(19,446) rotate(15) scale(0.45)"/><use href="#leaf" transform="translate(35,512) rotate(150) scale(0.55)"/><use href="#leaf" transform="translate(35,472) rotate(205) scale(0.45)"/><use href="#mini" style="color:#ffffff" transform="translate(27,490) rotate(85) scale(1.15)"/><use href="#leaf" transform="translate(35,602) rotate(30) scale(0.55)"/><use href="#leaf" transform="translate(35,562) rotate(-25) scale(0.45)"/><use href="#rose" style="color:#c8102e" transform="translate(43,580) rotate(150) scale(0.95)"/><use href="#leaf" transform="translate(35,692) rotate(150) scale(0.55)"/><use href="#leaf" transform="translate(35,652) rotate(205) scale(0.45)"/><use href="#daisy" transform="translate(27,670) rotate(0) scale(0.75)"/><use href="#heart" transform="translate(51,716) rotate(-15) scale(0.45)"/><use href="#leaf" transform="translate(35,782) rotate(30) scale(0.55)"/><use href="#leaf" transform="translate(35,742) rotate(-25) scale(0.45)"/><use href="#mini" style="color:#f7a8c0" transform="translate(43,760) rotate(136) scale(1.15)"/><use href="#leaf" transform="translate(35,872) rotate(150) scale(0.55)"/><use href="#leaf" transform="translate(35,832) rotate(205) scale(0.45)"/><use href="#tulip" style="color:#9b5de5" transform="translate(27,864) rotate(-12) scale(0.6)"/></svg>
+    <svg class="vine vr" viewBox="0 0 70 900" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M35,-10 C12,50 58,110 35,170 C12,230 58,290 35,350 C12,410 58,470 35,530 C12,590 58,650 35,710 C12,770 58,830 35,890 C12,950 58,1010 35,1070" stroke="#5f9a57" stroke-width="2.4" fill="none" stroke-linecap="round"/><use href="#leaf" transform="translate(35,62) rotate(30) scale(0.55)"/><use href="#leaf" transform="translate(35,22) rotate(-25) scale(0.45)"/><use href="#mini" style="color:#f48fb1" transform="translate(43,40) rotate(0) scale(1.15)"/><use href="#leaf" transform="translate(35,152) rotate(150) scale(0.55)"/><use href="#leaf" transform="translate(35,112) rotate(205) scale(0.45)"/><use href="#daisy" transform="translate(27,130) rotate(0) scale(0.75)"/><use href="#heart" transform="translate(51,176) rotate(-15) scale(0.45)"/><use href="#leaf" transform="translate(35,242) rotate(30) scale(0.55)"/><use href="#leaf" transform="translate(35,202) rotate(-25) scale(0.45)"/><use href="#rose" style="color:#fbfbf8" transform="translate(43,220) rotate(50) scale(0.95)"/><use href="#leaf" transform="translate(35,332) rotate(150) scale(0.55)"/><use href="#leaf" transform="translate(35,292) rotate(205) scale(0.45)"/><use href="#mini" style="color:#cdb4f5" transform="translate(27,310) rotate(51) scale(1.15)"/><use href="#leaf" transform="translate(35,422) rotate(30) scale(0.55)"/><use href="#leaf" transform="translate(35,382) rotate(-25) scale(0.45)"/><use href="#tulip" style="color:#d62839" transform="translate(43,414) rotate(12) scale(0.6)"/><use href="#heart" transform="translate(19,446) rotate(15) scale(0.45)"/><use href="#leaf" transform="translate(35,512) rotate(150) scale(0.55)"/><use href="#leaf" transform="translate(35,472) rotate(205) scale(0.45)"/><use href="#mini" style="color:#ffffff" transform="translate(27,490) rotate(85) scale(1.15)"/><use href="#leaf" transform="translate(35,602) rotate(30) scale(0.55)"/><use href="#leaf" transform="translate(35,562) rotate(-25) scale(0.45)"/><use href="#rose" style="color:#c8102e" transform="translate(43,580) rotate(150) scale(0.95)"/><use href="#leaf" transform="translate(35,692) rotate(150) scale(0.55)"/><use href="#leaf" transform="translate(35,652) rotate(205) scale(0.45)"/><use href="#daisy" transform="translate(27,670) rotate(0) scale(0.75)"/><use href="#heart" transform="translate(51,716) rotate(-15) scale(0.45)"/><use href="#leaf" transform="translate(35,782) rotate(30) scale(0.55)"/><use href="#leaf" transform="translate(35,742) rotate(-25) scale(0.45)"/><use href="#mini" style="color:#f7a8c0" transform="translate(43,760) rotate(136) scale(1.15)"/><use href="#leaf" transform="translate(35,872) rotate(150) scale(0.55)"/><use href="#leaf" transform="translate(35,832) rotate(205) scale(0.45)"/><use href="#tulip" style="color:#9b5de5" transform="translate(27,864) rotate(-12) scale(0.6)"/></svg>
 
-  
-<g class="butterfly">
-  <g>
-    <animateMotion dur="22s" repeatCount="indefinite" rotate="0"
-      path="M-30,150 C80,60 160,190 260,110 S420,40 470,140 S600,90 640,60"/>
-    <g transform="scale(.9)">
-      <g class="wing"><path d="M0,0 C-10,-16 -22,-12 -18,-2 C-22,6 -10,12 0,2Z" fill="#f7a8c0"/><path d="M0,0 C-6,-8 -12,-7 -11,-3" stroke="#fff" stroke-opacity=".6" fill="none"/></g>
-      <g class="wing r"><path d="M0,0 C10,-16 22,-12 18,-2 C22,6 10,12 0,2Z" fill="#f48fb1"/></g>
-      <ellipse rx="1.6" ry="6" fill="#5a3d4a"/>
-    </g>
-  </g>
-</g>
-</svg>
+    <header>
+        <svg class="corner tl" viewBox="0 0 280 280" aria-hidden="true"><use href="#leaf" transform="translate(0,0) rotate(4) scale(2.6)"/><use href="#leaf" transform="translate(0,0) rotate(20) scale(2.9)"/><use href="#leaf" transform="translate(0,0) rotate(37) scale(2.4)"/><use href="#leaf" transform="translate(0,0) rotate(55) scale(2.8)"/><use href="#leaf" transform="translate(0,0) rotate(72) scale(2.5)"/><use href="#leaf" transform="translate(0,0) rotate(88) scale(2.3)"/><use href="#leaf" transform="translate(120,60) rotate(15) scale(1.4)"/><use href="#leaf" transform="translate(70,120) rotate(70) scale(1.4)"/><use href="#leaf" transform="translate(150,120) rotate(45) scale(1.2)"/><use href="#gyp" transform="translate(205,40) rotate(100) scale(1.3)"/><use href="#gyp" transform="translate(40,210) rotate(175) scale(1.3)"/><use href="#gyp" transform="translate(160,165) rotate(140) scale(1.1)"/><use href="#sunflower" transform="translate(150,36) rotate(10) scale(0.78)"/><use href="#tulip" style="color:#9b5de5" transform="translate(190,92) rotate(118) scale(0.85)"/><use href="#rose" style="color:#fbfbf8" transform="translate(96,50) rotate(20) scale(1.55)"/><use href="#rose" style="color:#c8102e" transform="translate(46,102) rotate(-30) scale(1.5)"/><use href="#lily" transform="translate(128,118) rotate(15) scale(0.62)"/><use href="#tulip" style="color:#f48fb1" transform="translate(92,168) rotate(150) scale(0.85)"/><use href="#daisy" transform="translate(30,165) rotate(0) scale(1.05)"/><use href="#daisy" transform="translate(238,30) rotate(0) scale(0.8)"/><use href="#tulip" style="color:#d62839" transform="translate(26,232) rotate(168) scale(0.7)"/><use href="#mini" style="color:#f7a8c0" transform="translate(175,150) rotate(0) scale(1.0)"/><use href="#mini" style="color:#ffffff" transform="translate(60,200) rotate(20) scale(0.9)"/><use href="#mini" style="color:#f48fb1" transform="translate(230,78) rotate(10) scale(0.85)"/><use href="#mini" style="color:#cdb4f5" transform="translate(112,205) rotate(0) scale(0.8)"/><use href="#heart" transform="translate(205,150) rotate(12) scale(0.9)"/></svg>
+        <svg class="corner tr" viewBox="0 0 280 280" aria-hidden="true"><use href="#leaf" transform="translate(0,0) rotate(4) scale(2.6)"/><use href="#leaf" transform="translate(0,0) rotate(20) scale(2.9)"/><use href="#leaf" transform="translate(0,0) rotate(37) scale(2.4)"/><use href="#leaf" transform="translate(0,0) rotate(55) scale(2.8)"/><use href="#leaf" transform="translate(0,0) rotate(72) scale(2.5)"/><use href="#leaf" transform="translate(0,0) rotate(88) scale(2.3)"/><use href="#leaf" transform="translate(120,60) rotate(15) scale(1.4)"/><use href="#leaf" transform="translate(70,120) rotate(70) scale(1.4)"/><use href="#leaf" transform="translate(150,120) rotate(45) scale(1.2)"/><use href="#gyp" transform="translate(205,40) rotate(100) scale(1.3)"/><use href="#gyp" transform="translate(40,210) rotate(175) scale(1.3)"/><use href="#gyp" transform="translate(160,165) rotate(140) scale(1.1)"/><use href="#sunflower" transform="translate(150,36) rotate(10) scale(0.78)"/><use href="#tulip" style="color:#9b5de5" transform="translate(190,92) rotate(118) scale(0.85)"/><use href="#rose" style="color:#fbfbf8" transform="translate(96,50) rotate(20) scale(1.55)"/><use href="#rose" style="color:#c8102e" transform="translate(46,102) rotate(-30) scale(1.5)"/><use href="#lily" transform="translate(128,118) rotate(15) scale(0.62)"/><use href="#tulip" style="color:#f48fb1" transform="translate(92,168) rotate(150) scale(0.85)"/><use href="#daisy" transform="translate(30,165) rotate(0) scale(1.05)"/><use href="#daisy" transform="translate(238,30) rotate(0) scale(0.8)"/><use href="#tulip" style="color:#d62839" transform="translate(26,232) rotate(168) scale(0.7)"/><use href="#mini" style="color:#f7a8c0" transform="translate(175,150) rotate(0) scale(1.0)"/><use href="#mini" style="color:#ffffff" transform="translate(60,200) rotate(20) scale(0.9)"/><use href="#mini" style="color:#f48fb1" transform="translate(230,78) rotate(10) scale(0.85)"/><use href="#mini" style="color:#cdb4f5" transform="translate(112,205) rotate(0) scale(0.8)"/><use href="#heart" transform="translate(205,150) rotate(12) scale(0.9)"/></svg>
+        <!-- ✏️ Título manuscrito -->
+        <h1>Para la mujer más hermosa, inteligente y valiente</h1>
+        <svg class="flourish" viewBox="0 0 320 30" aria-hidden="true">
+            <path d="M10,16 C70,4 120,26 160,15 C200,4 250,26 310,14" stroke="#c8506e" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".7"/>
+            <use href="#heart" transform="translate(160,14) scale(.55)"/>
+        </svg>
+    </header>
 
-            <span class="petal-fall" style="left:10%;color:#f9c41f;font-size:13px;animation-duration:8s;animation-delay:.5s;">❀</span>
-            <span class="petal-fall" style="left:28%;color:#ffffff;font-size:10px;animation-duration:10s;animation-delay:2s;">●</span>
-            <span class="petal-fall" style="left:46%;color:#f48fb1;font-size:13px;animation-duration:9s;animation-delay:3.5s;">❀</span>
-            <span class="petal-fall" style="left:66%;color:#ffffff;font-size:9px;animation-duration:11s;animation-delay:1s;">●</span>
-            <span class="petal-fall" style="left:80%;color:#d62839;font-size:12px;animation-duration:9.5s;animation-delay:5s;">❀</span>
-            <span class="petal-fall" style="left:92%;color:#ffffff;font-size:13px;animation-duration:8.5s;animation-delay:6s;">✿</span>
-        </div>
-
-        <div class="note" id="note" aria-live="polite">
-            <b>Un jardín solo para ti</b>
-            <span> Cada flor tiene algo que decirte 🌷</span>
-        </div>
-        <p class="counter" id="counter"></p>
-
-        <p class="eyebrow">19 de noviembre</p>
-        <h1>Para Monserratt <span class="heart">♥</span></h1>
-
-        <div class="date-badge">Mensajito del día para esa persona que tengo en el corazoncito</div>
-
-        <div class="divider">✿</div>
-
-        <div class="letter">
+    <main class="layout">
+        <!-- ===== Carta en hoja de cuaderno ===== -->
+        <article class="notebook">
+            <p class="nb-date">19 de noviembre</p>
             <p class="greeting">Hola preciosa,</p>
 
             <!-- ✏️ Puedes cambiar estos párrafos por tu propio mensaje -->
-<p class="dropcap">Estos días no te he escrito porque desde que no me querías responder pensé que ya no era necesario escribirte, me había resignado a pensar que esa sería lo último que podría escribir, aunque sí tenía pensado en escribir algún día antes de que termine el año y dejar esa página con una última carta, como una señal simbólica donde esa página que es tuya quede ahí para siempre, porque es tuya y la hice con mucho cariño 🥺 Y esta noche, en el silencio, en el recuerdo de este día que nos vimos, te voy a tratar de expresar lo que quiero decirte.</p>
-            <p>Como te había dicho, después de tiempo y de días de pensar, días de pensarte, días de llanto, días de reflexiones, días de consuelo, hoy puedo decir y entender qué es lo que pasó y por que pasó, algo de paz para mirar hacia adelante. Pero también siempre estará ese dolor de todo el daño que hice. Cuando estaba ahí contigo mirándote a los ojos, me salieron las cosas del alma, con todo el amor que te tengo y con toda esa mochila que cargo en la espalda y aprendo a llevar. Ya no tienes que pensar si reflexioné o no, si creerme o no, ya no hay que mentir más, ya no quiero hacerlo. Ya sé qué clase de persona fui en ese momento, alguien que ni siquiera merecía una sonrisa de ti, ni pisar tu casa, ni nada 😔 Te juro que desde que entré a tu casa hoy hasta cuando salí miraba cada rincón de tu habitación, de tu casa, incluso a la leia y al agustin, porque a pesar de las mentiras hubieron cosas reales, como el cariño, como formar parte de tu vida, como que tu cuarto se convirtiera en mi refugio, y esas cosas también me las llevo. Mi egoísmo, el pensar solo en mí, mis miedos, aislarme de la gente que podía ayudarme, el miedo a perderte, el ser un cobarde y no afrontar las cosas como debería hacerlo generó un efecto dominó donde todo se cayó, todo empeoró, y como me dijo la psicóloga, quizás decir la verdad en el primer momento pudiera haber cambiado las cosas. Y me preguntaba siempre como decirte las cosas sin perderte, como tomar el valor y decir algo que sabes que puede destruir a la persona, de dónde se saca el valor para hacerlo, cómo decir algo cuando las cosas iban cada vez mejor, y así tantas preguntas que solo me llenaban de miedo, y la herida se hacía más grande, y más decepcionaba a la gente, y más me ahogaba en la culpa. Peor, mi egoísmo al tomar decisiones por todo el mundo solo me hacía alejarte más, mi egoísmo de no perderte, mi egoísmo de buscar la paz en mi cabeza, que camino tomar si en ninguno había paz. Fui tan estúpido en pensar en esas cosas, pero en el contexto se que fui un completo ciego, me desvié y me ahogué tanto que no me hizo corresponderte como realmente lo sentía, como realmente llegué a vivir y sentir. Todo fue tarde, y ahora se pagan las consecuencias 💔 Hoy, mirándote a los ojos, te pedí perdón con mi corazón, con mi verdad, con todo lo que siento por ti. Tuve la oportunidad de hacerlo mirándote a los ojos, y decirlo desde adentro, con los pies puestos en la tierra, y con el arrepentimiento que el tiempo me supo poner en el lugar. No me imagino cómo viviste las cosas, ni el dolor de saberlo todo, y eso igual me pesa. He querido ponerme en tus zapatos, y que ganas de ser yo el que se lleve ese dolor y no tú, porque tú no me debes nada. No tienes que responderme ni perdonarme si no te nace, respeto lo que decidas, sea lo que sea. Solo quiero que sepas que nunca quise hacerte daño, porque no te lo merecías. Te mereces un hombre espectacular, mil veces mejor que yo, que exprese las cosas bien, sin culpa, sin mentiras, siendo un hombre correcto, que te de una vida tranquila. Aunque siempre voy a desear ser yo, porque sé que puedo convertirme en ese hombre, aun si es tarde 😢</p>
-            <p>Sé que todavía te cuesta creerlo, pero me enamoré de ti, con cada parte de mí, y de lo más profundo, y ahora me pongo en tu posición y también costaría de creer dado todas las estupideces que hice y todo el daño que te terminé causando en vez de darte todo el amor del mundo. Me enamoré de ti de una forma que no sabía que me podía enamorar alguien, algo que no pensaba que podría llegar, porque estaba acostumbrado a otro estilo de amor o a otro estilo de enamorarme, porque siempre era de la misma forma para mí. Y ahora te explicaré en palabras lo que siento adentro y como lo entiendo ahora. Siempre, a donde haya ido o cuando intenté conocer a alguien, siempre decían: qué estudias?, o wooow estudias ingeniería en la uc?, o wow un chico que estudia y trabaja, o wooow qué inteligente!, que tiene mirada hacia el futuro, y siempre en todo tenía que actuar como alguien maduro o a la altura de un ingeniero dela cato, que todo tiene que ser cuadrado, ordenado, con postura, y que si cometía un mínimo error era juzgarme o criticarme, como ser alguien perfecto. Me acostumbré a ese estilo tanto que también tenía que mirar a la persona y ver si también tenía esas cosas para poder decir: mmm... es una opción posible, o es interesante como para seguir conociendo. Y que para mi familia, para mis alrededores, para el mundo eso era lo correcto o las condiciones necesarias para tener una excelente pareja y vernos como una pareja perfecta. Era como un amor de currículum, donde uno elige con la cabeza, buscando que todo calce, que se vea bien hacia afuera, que cumpla con lo que se espera. Un amor donde yo también tenía que actuar un papel y nunca me mostraba tal cual era, sin equivocarme, sin hacer el ridículo. Y claro, hay cosas que solo hacía porque para el resto era ver sus caras de rareza o de burlarse. Y creía que era lo justo y preciso del momento, ser un hombre sabio y buscando hacer lo correcto, ese hombre sabio que llegaste a conocer en las primeras clases que tuvimos, ese hombre que todo era muy racional, todo era primero mente y luego corazón, que tenía los consejos precisos y sabios 🍃</p>
-            <p>Pero tú me tomaste por sorpresa, fuiste ese viento que entró por la ventana de mi casa y revolvió todo, eras esa persona que conecté de una manera que no entendí como era posible, si somos de edades muy distintas, distintos contextos y etapas. En esos momentos me cuestionaba o me preguntaba que es lo que pasaba entre los dos, como saqué a un chico apasionado, loco de la vida y con ganas de quedarme ahí contigo, que el tiempo se congele. Y en este tiempo, las veces que movías la cabeza negando cada vez que te decía que sí me enamoré, me cuestioné si tenías razón o no, y confié en que el tiempo me iba a decir la verdad. Y la vida me respondió, me respondió en el dolor, en la soledad, en tratarme como una basura por todo lo que hice, en el dolor de decepcionar a mucha gente, y al darme cuenta de la forma en que me enamoraste fue como un golpe que venía de todos lados emocionalmente, y eso igual me hizo hablarte de la forma en que lo hice hoy, mirándote a los ojos sin miedo, sino con seguridad y con esperanza del futuro que tiene cada uno 🥹</p>
-            <p>Me conquistaste desde la parte más vulnerable de mí, sacaste a ese niño que llevaba adentro suplicando salir, pero sin que el mundo lo juzgue o critique, sabes que? Amaba poder conversar tantas cosas contigo, desde cosas que el mundo no entendería o diría: estos pinches locos que hablan locuras!. Amo los roles que a veces tomamos de broma, amo esos sueños locos que hacíamos y en este tiempo también hacemos del futuro, ¿te acuerdas que me querías sacar del país cuando seas presidenta o modificar la prueba cuando te convirtieras en la presidenta del DEMRE? kdkdjdk. Amo las madrugadas que conversamos hasta tarde y no me importaba si despertaba con sueño al día siguiente, amo haber descubierto Roblox contigo, reírme y jugar como un niño feliz hasta tarde, jugar bingo contigo e irnos a dormir hasta que alguno de los dos ganara, o las veces que te enojabas conmigo porque perdíamos un juego. Me hiciste enamorarme de ti no por tus logros, posición económica, familia o qué carrera quieras estudiar. Me enamoraste por ser tú, como eres, y cada interacción contigo me conquistaba desde adentro, no desde la razón sino del corazón. Sacaste ese lado pasional de mí porque me enamoré desde adentro, desde mi niñez hasta el hombre adulto que me convertí. Lamento que fuera tan tarde darme cuenta, pero ahora lo sé. Contigo podía ir a la feria, tener la mejor cita en la feria, porque amo la feria, siempre he querido tener una cita en la feria (desde los 12, que trabajo en las feria kdkdjk). Ver series, ver películas hasta tarde, pidiendo comida de madrugada, dormir hasta tarde contigo, despertar haciendo el amor y acostándonos haciendo el amor, tomar desayuno viendo soy luna con unos panes tostados, bromear hasta que alguno se enojara, tomar mistral ice en las noches, ir a los malls chinos a comprar cosas, hablar incluso de dragon ball, ver naruto y así tantas cosas que hacían que fuera yo sin miedo a que me juzgues, sin miedo a tus críticas, todo lo contrario. Que te burles de mis equivocaciones, desde haberme equivocado en una pregunta PAES de matemática hasta a veces equivocándome en hablar, y si te burlabas era de una forma inocente, de hacerme ver que soy humano y puedo equivocarme, que hasta yo mismo me podía reír de mí y de mis equivocaciones. Sacaste ese lado animal que ni yo mismo me conocía, pasional, ganas de comerte a besos y con ganas de hacerte el amor todo el día jajajjs. Me recuerdas siempre la sencillez, eres tan hermosa en lo sencillo, amo tu desorden. Este pequeño se enamoró desde tu versión producida hasta la versión que ni se bañaba dos días, desde la arreglada hasta la que despertaba en las mañanas. Que te escuchaba con atención tus historias, aun cuando a veces me contabas la misma historia 2 o 3 veces, pero las escuchaba como si fueran la primera vez. Escucharte en tus gustos, tus miedos, aprender de tus modismos, tus jergas, tus gestos, cuando te da vergüenza pedir algo y esperas que uno lo elija o lo diga, lo típico que comes en la mañana de desayuno, como a veces se te olvida comer, la luz de la lamparita que te acompaña en las noches o si no, no despiertas al día siguiente, las alarmas que te pones para despertar porque muchas veces instintivamente las apagas y sigues durmiendo, saber que a las 11 es la hora de tu pastilla, cómo te colocas cuando tienes hambre y sueño 🤭 Realmente fue real el sentimiento, que terminé conociéndote bien, desde saber qué se te podría antojar, querer vestirte, hasta dónde colocas tus cosas en la mochila, cuidar tu celular, estar pendiente de que tengas la mochila cerrada porque no sueles amarrar los cordeles de la mochila o a veces sueles no enganchar bien el imán de la mochila, saber que cosas comprarte de comida para hacerte feliz, conocer tus estados de ánimo, conocer tus síntomas premenstruales, los lugares que te gustaría ir. Tengo tantas cosas aprendidas de ti y tan interiorizadas como saberme el camino desde mi casa a la tuya. Fuiste esa persona que no me miró por lo que estudiaba o los títulos que podía sacar, que por el contrario hay gente que me ha aceptado en su vida o me ha tratado de una forma especial solo por eso, pero tú no fuiste así, fuiste distinta, miraste más allá de eso en mí, como yo de ti, y puta que eso me marcó.</p>
-            <p>Lograste conquistar mi lado más profundo, ese que nunca pensé que podría salir, ese lado que no pensé que se podía conquistar, y que ahora es tuyo, y deseo que sea solo tuyo, porque tú lo encontraste, tú lo cuidaste, tú lo alimentaste con tu forma de ser. Tú fuiste la que me dio la oportunidad de vivir algo así, tan intenso, adrenalínico, pasional, y que no pensé que se podía vivir, y te doy las gracias por todo, porque se que hay gente que muere por sentir algo así en la vida. Que buscan una conexión que a pesar del dolor, del odio o de la pena, es más grande, que permite hacernos reír o vivir momentos que luego al recordar nos sacan una risa. Este tiempo que me regalaste a tu lado, yo lo viví como si estuviéramos juntos, quizás de la forma más complicada, con gente en contra de esto, pero aun así no me impidió ser pasional contigo, darte ese amor aun cuando podía recibir rechazo de ti o escuchar que solo me aceptaste porque te sentías sola, o cualquier cosa que dolían, y entiendo porque las dijiste después de todo lo que hice, y aun así lo acepté. Di amor sin buscar nada a cambio porque era lo que me nacía y era feliz, porque esta vez podía darte ese cariño sin presión o culpa de ocultar algo. Aun sabiendo si estabas hablando con chicos, nunca lo tomé como pretexto o como la ventaja de hacer lo mismo con mujeres, no buscaba a nadie más, este era mi momento de buscarte a ti, de mirarte a ti, de darte mi tiempo y espacio a ti. Disfruté cada día contigo lo que más podía y ahora se lo que se siente vivir el momento como si fuera el último, tanto así que recuerdo cada instante, cada olor, cada ambiente. Fue tanto que terminé haciéndote una canción sobre tu cuarto, que lo recuerdo tal como es. No me importaba si tenía que esperarte de madrugada en el parque, irme de madrugada a mi casa, hacerme el tiempo para ir a verte, estar a escondidas viéndonos, y ahora sí sentía mi mente y corazón alineados contigo, y que ahora sí te correspondía, aun no siendo nada. Todo lo que hice este tiempo contigo era para que supieras lo que siento por ti ❤️</p>
-            <p>Ahora que miro hacia el futuro con la sabiduría que tuve que tener, siempre quiero que pienses que este Joaquín de adentro siempre gritará por ir a tus brazos, porque sabes que contigo no hay que buscar nada más, porque eres tú y solo tú, tu forma de ser, tu forma de quererme, tu forma de vivir, tu forma de hacerme feliz, tu forma de conectar conmigo, solo ser tú. Ahora, viendo mis sentimientos hacia ti, cargando el peso de lo que hice y con la promesa de hacer lo correcto, me sacaré la mierda por esta nueva etapa de crecer, de ir por las metas que tengo, pero siempre estarás ahí, que la ausencia de tu vida en la mía será mi impulso, mi recordatorio, motivación de ser esa persona que algún día creíste, confiaste y te enamoraste. Cada vida que ayude es una forma de decirte: estoy cumpliendo la promesa, y siempre estaré deseando que te vaya bien en la vida, que cumplas las cosas que te propongas. Dios mío! cómo duele y cómo ya te extraño 😔 solo me echo ganas para poder soportar esto, porque solo me imagino ahora abrazándote y sintiendo tu olor, que me des esos besitos de cariño en el cuello, en el hombro o a veces en mis mejillas mientras yo te lo doy en la frente. Cuanto me hace falta un abrazo de ti, cuanto me hace falta ir a ti y decirte: mira todo lo que pude entender, aprender y sentir 😢</p>
-            <p>Si bien tomé la decisión de estar solo, y cumplir las cosas que me he propuesto solo, siempre serás ese punto débil de mí, porque esta carta te dice que te llevas una parte de mí, y que es la más interna mía, y si algún día me necesitas o necesitas algo en que te pueda ayudar, ahí podré estar, y siempre voy a desear que seas tú la que esté ahí. Si esta fuera por cosas de la vida, la última vez de verte, al menos supe despedirme de ti, que mi corazón y mente fueran uno solo al hablarte, y que me regalaras una última sonrisa frente a frente 🥺 Hay más cosas que decirte, pero por ahora esto es lo que quiero que quede escrito aquí. Ya te escribiré más cosas que me falta contarte, así que mientras le pones bueno para la PAES, desde lejos te daré el apoyo, te recordaré y desearé que estés cada vez más lista y preparada para la prueba, que ahí estaré siendo tu fan, dándote apoyo. No te rindas, porque eres espectacular y sé que darás lo mejor de ti 😘</p>
-            <p>Cuídate preciosa, y te extraño un montón 🥺<p> 
-            <p><p> 
-            <p><p> 
-            <p><p> 
+          <p>Estos días no te he escrito porque desde que no me querías responder pensé que ya no era necesario escribirte, me había resignado a pensar que esa sería lo último que podría escribir, aunque sí tenía pensado en escribir algún día antes de que termine el año y dejar esa página con una última carta, como una señal simbólica donde esa página que es tuya quede ahí para siempre, porque es tuya y la hice con mucho cariño 🥺 Y esta noche, en el silencio, en el recuerdo de este día que nos vimos, te voy a tratar de expresar lo que quiero decirte.</p>
+          <p>Como te había dicho, después de tiempo y de días de pensar, días de pensarte, días de llanto, días de reflexiones, días de consuelo, hoy puedo decir y entender qué es lo que pasó y por que pasó, algo de paz para mirar hacia adelante. Pero también siempre estará ese dolor de todo el daño que hice. Cuando estaba ahí contigo mirándote a los ojos, me salieron las cosas del alma, con todo el amor que te tengo y con toda esa mochila que cargo en la espalda y aprendo a llevar. Ya no tienes que pensar si reflexioné o no, si creerme o no, ya no hay que mentir más, ya no quiero hacerlo. Ya sé qué clase de persona fui en ese momento, alguien que ni siquiera merecía una sonrisa de ti, ni pisar tu casa, ni nada 😔 Te juro que desde que entré a tu casa hoy hasta cuando salí miraba cada rincón de tu habitación, de tu casa, incluso a la leia y al agustin, porque a pesar de las mentiras hubieron cosas reales, como el cariño, como formar parte de tu vida, como que tu cuarto se convirtiera en mi refugio, y esas cosas también me las llevo. Mi egoísmo, el pensar solo en mí, mis miedos, aislarme de la gente que podía ayudarme, el miedo a perderte, el ser un cobarde y no afrontar las cosas como debería hacerlo generó un efecto dominó donde todo se cayó, todo empeoró, y como me dijo la psicóloga, quizás decir la verdad en el primer momento pudiera haber cambiado las cosas. Y me preguntaba siempre como decirte las cosas sin perderte, como tomar el valor y decir algo que sabes que puede destruir a la persona, de dónde se saca el valor para hacerlo, cómo decir algo cuando las cosas iban cada vez mejor, y así tantas preguntas que solo me llenaban de miedo, y la herida se hacía más grande, y más decepcionaba a la gente, y más me ahogaba en la culpa. Peor, mi egoísmo al tomar decisiones por todo el mundo solo me hacía alejarte más, mi egoísmo de no perderte, mi egoísmo de buscar la paz en mi cabeza, que camino tomar si en ninguno había paz. Fui tan estúpido en pensar en esas cosas, pero en el contexto se que fui un completo ciego, me desvié y me ahogué tanto que no me hizo corresponderte como realmente lo sentía, como realmente llegué a vivir y sentir. Todo fue tarde, y ahora se pagan las consecuencias 💔 Hoy, mirándote a los ojos, te pedí perdón con mi corazón, con mi verdad, con todo lo que siento por ti. Tuve la oportunidad de hacerlo mirándote a los ojos, y decirlo desde adentro, con los pies puestos en la tierra, y con el arrepentimiento que el tiempo me supo poner en el lugar. No me imagino cómo viviste las cosas, ni el dolor de saberlo todo, y eso igual me pesa. He querido ponerme en tus zapatos, y que ganas de ser yo el que se lleve ese dolor y no tú, porque tú no me debes nada. No tienes que responderme ni perdonarme si no te nace, respeto lo que decidas, sea lo que sea. Solo quiero que sepas que nunca quise hacerte daño, porque no te lo merecías. Te mereces un hombre espectacular, mil veces mejor que yo, que exprese las cosas bien, sin culpa, sin mentiras, siendo un hombre correcto, que te de una vida tranquila. Aunque siempre voy a desear ser yo, porque sé que puedo convertirme en ese hombre, aun si es tarde 😢</p>
+          <p>Sé que todavía te cuesta creerlo, pero me enamoré de ti, con cada parte de mí, y de lo más profundo, y ahora me pongo en tu posición y también costaría de creer dado todas las estupideces que hice y todo el daño que te terminé causando en vez de darte todo el amor del mundo. Me enamoré de ti de una forma que no sabía que me podía enamorar alguien, algo que no pensaba que podría llegar, porque estaba acostumbrado a otro estilo de amor o a otro estilo de enamorarme, porque siempre era de la misma forma para mí. Y ahora te explicaré en palabras lo que siento adentro y como lo entiendo ahora. Siempre, a donde haya ido o cuando intenté conocer a alguien, siempre decían: qué estudias?, o wooow estudias ingeniería en la uc?, o wow un chico que estudia y trabaja, o wooow qué inteligente!, que tiene mirada hacia el futuro, y siempre en todo tenía que actuar como alguien maduro o a la altura de un ingeniero dela cato, que todo tiene que ser cuadrado, ordenado, con postura, y que si cometía un mínimo error era juzgarme o criticarme, como ser alguien perfecto. Me acostumbré a ese estilo tanto que también tenía que mirar a la persona y ver si también tenía esas cosas para poder decir: mmm... es una opción posible, o es interesante como para seguir conociendo. Y que para mi familia, para mis alrededores, para el mundo eso era lo correcto o las condiciones necesarias para tener una excelente pareja y vernos como una pareja perfecta. Era como un amor de currículum, donde uno elige con la cabeza, buscando que todo calce, que se vea bien hacia afuera, que cumpla con lo que se espera. Un amor donde yo también tenía que actuar un papel y nunca me mostraba tal cual era, sin equivocarme, sin hacer el ridículo. Y claro, hay cosas que solo hacía porque para el resto era ver sus caras de rareza o de burlarse. Y creía que era lo justo y preciso del momento, ser un hombre sabio y buscando hacer lo correcto, ese hombre sabio que llegaste a conocer en las primeras clases que tuvimos, ese hombre que todo era muy racional, todo era primero mente y luego corazón, que tenía los consejos precisos y sabios 🍃</p>
+          <p>Pero tú me tomaste por sorpresa, fuiste ese viento que entró por la ventana de mi casa y revolvió todo, eras esa persona que conecté de una manera que no entendí como era posible, si somos de edades muy distintas, distintos contextos y etapas. En esos momentos me cuestionaba o me preguntaba que es lo que pasaba entre los dos, como saqué a un chico apasionado, loco de la vida y con ganas de quedarme ahí contigo, que el tiempo se congele. Y en este tiempo, las veces que movías la cabeza negando cada vez que te decía que sí me enamoré, me cuestioné si tenías razón o no, y confié en que el tiempo me iba a decir la verdad. Y la vida me respondió, me respondió en el dolor, en la soledad, en tratarme como una basura por todo lo que hice, en el dolor de decepcionar a mucha gente, y al darme cuenta de la forma en que me enamoraste fue como un golpe que venía de todos lados emocionalmente, y eso igual me hizo hablarte de la forma en que lo hice hoy, mirándote a los ojos sin miedo, sino con seguridad y con esperanza del futuro que tiene cada uno 🥹</p>
+          <p>Me conquistaste desde la parte más vulnerable de mí, sacaste a ese niño que llevaba adentro suplicando salir, pero sin que el mundo lo juzgue o critique, sabes que? Amaba poder conversar tantas cosas contigo, desde cosas que el mundo no entendería o diría: estos pinches locos que hablan locuras!. Amo los roles que a veces tomamos de broma, amo esos sueños locos que hacíamos y en este tiempo también hacemos del futuro, ¿te acuerdas que me querías sacar del país cuando seas presidenta o modificar la prueba cuando te convirtieras en la presidenta del DEMRE? kdkdjdk. Amo las madrugadas que conversamos hasta tarde y no me importaba si despertaba con sueño al día siguiente, amo haber descubierto Roblox contigo, reírme y jugar como un niño feliz hasta tarde, jugar bingo contigo e irnos a dormir hasta que alguno de los dos ganara, o las veces que te enojabas conmigo porque perdíamos un juego. Me hiciste enamorarme de ti no por tus logros, posición económica, familia o qué carrera quieras estudiar. Me enamoraste por ser tú, como eres, y cada interacción contigo me conquistaba desde adentro, no desde la razón sino del corazón. Sacaste ese lado pasional de mí porque me enamoré desde adentro, desde mi niñez hasta el hombre adulto que me convertí. Lamento que fuera tan tarde darme cuenta, pero ahora lo sé. Contigo podía ir a la feria, tener la mejor cita en la feria, porque amo la feria, siempre he querido tener una cita en la feria (desde los 12, que trabajo en las feria kdkdjk). Ver series, ver películas hasta tarde, pidiendo comida de madrugada, dormir hasta tarde contigo, despertar haciendo el amor y acostándonos haciendo el amor, tomar desayuno viendo soy luna con unos panes tostados, bromear hasta que alguno se enojara, tomar mistral ice en las noches, ir a los malls chinos a comprar cosas, hablar incluso de dragon ball, ver naruto y así tantas cosas que hacían que fuera yo sin miedo a que me juzgues, sin miedo a tus críticas, todo lo contrario. Que te burles de mis equivocaciones, desde haberme equivocado en una pregunta PAES de matemática hasta a veces equivocándome en hablar, y si te burlabas era de una forma inocente, de hacerme ver que soy humano y puedo equivocarme, que hasta yo mismo me podía reír de mí y de mis equivocaciones. Sacaste ese lado animal que ni yo mismo me conocía, pasional, ganas de comerte a besos y con ganas de hacerte el amor todo el día jajajjs. Me recuerdas siempre la sencillez, eres tan hermosa en lo sencillo, amo tu desorden. Este pequeño se enamoró desde tu versión producida hasta la versión que ni se bañaba dos días, desde la arreglada hasta la que despertaba en las mañanas. Que te escuchaba con atención tus historias, aun cuando a veces me contabas la misma historia 2 o 3 veces, pero las escuchaba como si fueran la primera vez. Escucharte en tus gustos, tus miedos, aprender de tus modismos, tus jergas, tus gestos, cuando te da vergüenza pedir algo y esperas que uno lo elija o lo diga, lo típico que comes en la mañana de desayuno, como a veces se te olvida comer, la luz de la lamparita que te acompaña en las noches o si no, no despiertas al día siguiente, las alarmas que te pones para despertar porque muchas veces instintivamente las apagas y sigues durmiendo, saber que a las 11 es la hora de tu pastilla, cómo te colocas cuando tienes hambre y sueño 🤭 Realmente fue real el sentimiento, que terminé conociéndote bien, desde saber qué se te podría antojar, querer vestirte, hasta dónde colocas tus cosas en la mochila, cuidar tu celular, estar pendiente de que tengas la mochila cerrada porque no sueles amarrar los cordeles de la mochila o a veces sueles no enganchar bien el imán de la mochila, saber que cosas comprarte de comida para hacerte feliz, conocer tus estados de ánimo, conocer tus síntomas premenstruales, los lugares que te gustaría ir. Tengo tantas cosas aprendidas de ti y tan interiorizadas como saberme el camino desde mi casa a la tuya. Fuiste esa persona que no me miró por lo que estudiaba o los títulos que podía sacar, que por el contrario hay gente que me ha aceptado en su vida o me ha tratado de una forma especial solo por eso, pero tú no fuiste así, fuiste distinta, miraste más allá de eso en mí, como yo de ti, y puta que eso me marcó.</p>
+          <p>Lograste conquistar mi lado más profundo, ese que nunca pensé que podría salir, ese lado que no pensé que se podía conquistar, y que ahora es tuyo, y deseo que sea solo tuyo, porque tú lo encontraste, tú lo cuidaste, tú lo alimentaste con tu forma de ser. Tú fuiste la que me dio la oportunidad de vivir algo así, tan intenso, adrenalínico, pasional, y que no pensé que se podía vivir, y te doy las gracias por todo, porque se que hay gente que muere por sentir algo así en la vida. Que buscan una conexión que a pesar del dolor, del odio o de la pena, es más grande, que permite hacernos reír o vivir momentos que luego al recordar nos sacan una risa. Este tiempo que me regalaste a tu lado, yo lo viví como si estuviéramos juntos, quizás de la forma más complicada, con gente en contra de esto, pero aun así no me impidió ser pasional contigo, darte ese amor aun cuando podía recibir rechazo de ti o escuchar que solo me aceptaste porque te sentías sola, o cualquier cosa que dolían, y entiendo porque las dijiste después de todo lo que hice, y aun así lo acepté. Di amor sin buscar nada a cambio porque era lo que me nacía y era feliz, porque esta vez podía darte ese cariño sin presión o culpa de ocultar algo. Aun sabiendo si estabas hablando con chicos, nunca lo tomé como pretexto o como la ventaja de hacer lo mismo con mujeres, no buscaba a nadie más, este era mi momento de buscarte a ti, de mirarte a ti, de darte mi tiempo y espacio a ti. Disfruté cada día contigo lo que más podía y ahora se lo que se siente vivir el momento como si fuera el último, tanto así que recuerdo cada instante, cada olor, cada ambiente. Fue tanto que terminé haciéndote una canción sobre tu cuarto, que lo recuerdo tal como es. No me importaba si tenía que esperarte de madrugada en el parque, irme de madrugada a mi casa, hacerme el tiempo para ir a verte, estar a escondidas viéndonos, y ahora sí sentía mi mente y corazón alineados contigo, y que ahora sí te correspondía, aun no siendo nada. Todo lo que hice este tiempo contigo era para que supieras lo que siento por ti ❤️</p>
+          <p>Ahora que miro hacia el futuro con la sabiduría que tuve que tener, siempre quiero que pienses que este Joaquín de adentro siempre gritará por ir a tus brazos, porque sabes que contigo no hay que buscar nada más, porque eres tú y solo tú, tu forma de ser, tu forma de quererme, tu forma de vivir, tu forma de hacerme feliz, tu forma de conectar conmigo, solo ser tú. Ahora, viendo mis sentimientos hacia ti, cargando el peso de lo que hice y con la promesa de hacer lo correcto, me sacaré la mierda por esta nueva etapa de crecer, de ir por las metas que tengo, pero siempre estarás ahí, que la ausencia de tu vida en la mía será mi impulso, mi recordatorio, motivación de ser esa persona que algún día creíste, confiaste y te enamoraste. Cada vida que ayude es una forma de decirte: estoy cumpliendo la promesa, y siempre estaré deseando que te vaya bien en la vida, que cumplas las cosas que te propongas. Dios mío! cómo duele y cómo ya te extraño 😔 solo me echo ganas para poder soportar esto, porque solo me imagino ahora abrazándote y sintiendo tu olor, que me des esos besitos de cariño en el cuello, en el hombro o a veces en mis mejillas mientras yo te lo doy en la frente. Cuanto me hace falta un abrazo de ti, cuanto me hace falta ir a ti y decirte: mira todo lo que pude entender, aprender y sentir 😢</p>
+          <p>Si bien tomé la decisión de estar solo, y cumplir las cosas que me he propuesto solo, siempre serás ese punto débil de mí, porque esta carta te dice que te llevas una parte de mí, y que es la más interna mía, y si algún día me necesitas o necesitas algo en que te pueda ayudar, ahí podré estar, y siempre voy a desear que seas tú la que esté ahí. Si esta fuera por cosas de la vida, la última vez de verte, al menos supe despedirme de ti, que mi corazón y mente fueran uno solo al hablarte, y que me regalaras una última sonrisa frente a frente 🥺 Hay más cosas que decirte, pero por ahora esto es lo que quiero que quede escrito aquí. Ya te escribiré más cosas que me falta contarte, así que mientras le pones bueno para la PAES, desde lejos te daré el apoyo, te recordaré y desearé que estés cada vez más lista y preparada para la prueba, que ahí estaré siendo tu fan, dándote apoyo. No te rindas, porque eres espectacular y sé que darás lo mejor de ti 😘</p>
+          <p>Cuídate preciosa, y te extraño un montón 🥺</p>
 
-                
             <div class="signoff">
-                <p class="care-line">Con todo mi cariño,</p>
+                <p>Con todo mi cariño,</p>
                 <p class="from-line">Joaquin</p>
             </div>
-        </div>
+        </article>
 
-        <footer>hecho para ti preciosa ♥</footer>
+        <!-- ===== Fotos, flores y corazones =====
+             Las fotos van en la carpeta "fotos" del repositorio:
+             fotos/foto1.jpg … fotos/foto6.jpg
+             (si falta alguna, ese marco simplemente no aparece) -->
+        
+    <div class="photos group-a">
+      <figure class="polaroid left tape-l" style="--rot:-4deg;--mo:1">
+        <div class="ph"><img src="fotos/foto1.jpg" alt="Monserratt"
+          onerror="this.closest('.polaroid').hidden=true"></div>
+        <figcaption>preciosa ♡</figcaption>
+        <svg class="bit br" viewBox="-18 -16 36 30" aria-hidden="true"><use href="#heart" transform="translate(0,0) rotate(0) scale(1.0)"/></svg>
+      </figure><div class="bloom right" style="--mo:3"><button class="flower-sticker solo" type="button" data-name="Paniculata" data-msg="Sus florcitas son pequeñitas, pero juntas lo llenan todo. Así me pasa contigo: son tus detalles chiquititos los que me sacan una sonrisa cada día." aria-label="Paniculata: toca para leer"><svg viewBox="-30 -30 60 60" aria-hidden="true"><use href="#gyp" transform="translate(0,-2) rotate(0) scale(1.25)"/></svg></button><svg class="heart-deco small" viewBox="-18 -16 36 30" aria-hidden="true"><use href="#heart" transform="translate(0,0) rotate(0) scale(1.0)"/></svg><button class="flower-sticker solo" type="button" data-name="Girasol" data-msg="Significa lealtad y alegría. Contigo hasta los días nublados tienen sol." aria-label="Girasol: toca para leer"><svg viewBox="-30 -30 60 60" aria-hidden="true"><use href="#sunflower" transform="translate(0,0) rotate(0) scale(0.6)"/></svg></button><svg class="bit loose" viewBox="-12 -12 24 24" aria-hidden="true"><use href="#mini" style="color:#f48fb1" transform="translate(0,0) rotate(0) scale(1.05)"/></svg></div>
+      <figure class="polaroid right tape-r" style="--rot:3deg;--mo:2">
+        <div class="ph"><img src="fotos/foto2.jpg" alt="Monserratt"
+          onerror="this.closest('.polaroid').hidden=true"></div>
+        <figcaption>esa sonrisa</figcaption>
+        <svg class="bit bl" viewBox="-12 -12 24 24" aria-hidden="true"><use href="#mini" style="color:#f48fb1" transform="translate(0,0) rotate(0) scale(1.05)"/></svg>
+      </figure><div class="bloom left" style="--mo:4"><button class="flower-sticker solo" type="button" data-name="Girasol" data-msg="Los girasoles siempre buscan el sol. Yo, sin darme cuenta, siempre te busco a ti. 🌻" aria-label="Girasol: toca para leer"><svg viewBox="-30 -30 60 60" aria-hidden="true"><use href="#sunflower" transform="translate(0,0) rotate(0) scale(0.6)"/></svg></button><svg class="heart-deco small" viewBox="-18 -16 36 30" aria-hidden="true"><use href="#heart" transform="translate(0,0) rotate(0) scale(1.0)"/></svg><button class="flower-sticker solo" type="button" data-name="Paniculata" data-msg="Es la flor que hace especial cualquier ramo. Tú haces eso con mis días: hasta los más normales se ponen lindos cuando hablo contigo." aria-label="Paniculata: toca para leer"><svg viewBox="-30 -30 60 60" aria-hidden="true"><use href="#gyp" transform="translate(0,-2) rotate(0) scale(1.25)"/></svg></button><svg class="bit loose" viewBox="-12 -12 24 24" aria-hidden="true"><use href="#mini" style="color:#ffffff" transform="translate(0,0) rotate(0) scale(1.05)"/></svg></div>
+      <figure class="polaroid left tape-c" style="--rot:-2deg;--mo:5">
+        <div class="ph"><img src="fotos/foto3.jpg" alt="Monserratt"
+          onerror="this.closest('.polaroid').hidden=true"></div>
+        <figcaption>divina</figcaption>
+        <svg class="bit br" viewBox="-12 -12 24 24" aria-hidden="true"><use href="#mini" style="color:#ffffff" transform="translate(0,0) rotate(0) scale(1.05)"/></svg>
+      </figure><div class="bloom right" style="--mo:7"><button class="flower-sticker solo" type="button" data-name="Tulipán rojo" data-msg="Es un amor especial, de esos que no se parecen a ningún otro. Así es lo que siento por ti, preciosa. 🌷" aria-label="Tulipán rojo: toca para leer"><svg viewBox="-30 -30 60 60" aria-hidden="true"><use href="#tulip" style="color:#d62839" transform="translate(0,23) rotate(0) scale(1.0)"/></svg></button><svg class="heart-deco small" viewBox="-18 -16 36 30" aria-hidden="true"><use href="#heart" transform="translate(0,0) rotate(0) scale(1.0)"/></svg><button class="flower-sticker solo" type="button" data-name="Rosa blanca" data-msg="Es pura ternura. Como esas canciones que te escribo a escondidas en las noches, cuando no puedo dejar de pensar en ti. 🤍" aria-label="Rosa blanca: toca para leer"><svg viewBox="-30 -30 60 60" aria-hidden="true"><use href="#leaf" transform="translate(4,6) rotate(30) scale(0.5)"/><use href="#rose" style="color:#fbfbf8" transform="translate(0,0) rotate(0) scale(1.45)"/></svg></button><svg class="bit loose" viewBox="-12 -12 24 24" aria-hidden="true"><use href="#mini" style="color:#cdb4f5" transform="translate(0,0) rotate(0) scale(1.05)"/></svg></div>
+      <figure class="polaroid right tape-l" style="--rot:4deg;--mo:6">
+        <div class="ph"><img src="fotos/foto4.jpg" alt="Monserratt"
+          onerror="this.closest('.polaroid').hidden=true"></div>
+        <figcaption>mi persona favorita</figcaption>
+        <svg class="bit bl" viewBox="-18 -16 36 30" aria-hidden="true"><use href="#heart" transform="translate(0,0) rotate(0) scale(1.0)"/></svg>
+      </figure><div class="bloom left" style="--mo:8"><button class="flower-sticker solo" type="button" data-name="Lirio rosado" data-msg="Es dulzura y alegría. Como cuando sueño contigo cosas tan lindas que solo deseo que el tiempo se detenga ahí, contigo. ✨" aria-label="Lirio rosado: toca para leer"><svg viewBox="-30 -30 60 60" aria-hidden="true"><use href="#lily" transform="translate(0,0) rotate(0) scale(0.6)"/></svg></button><svg class="heart-deco small" viewBox="-18 -16 36 30" aria-hidden="true"><use href="#heart" transform="translate(0,0) rotate(0) scale(1.0)"/></svg><button class="flower-sticker solo" type="button" data-name="Rosa roja" data-msg="La flor del amor, la más clásica de todas. Porque hay cosas que no necesitan reinventarse: te quiero. 🌹" aria-label="Rosa roja: toca para leer"><svg viewBox="-30 -30 60 60" aria-hidden="true"><use href="#leaf" transform="translate(4,6) rotate(30) scale(0.5)"/><use href="#rose" style="color:#c8102e" transform="translate(0,0) rotate(0) scale(1.45)"/></svg></button><svg class="bit loose" viewBox="-12 -12 24 24" aria-hidden="true"><use href="#mini" style="color:#f48fb1" transform="translate(0,0) rotate(0) scale(1.05)"/></svg></div>
+    </div>
+        
+    <div class="photos group-b">
+      <figure class="polaroid left tape-r" style="--rot:-3deg;--mo:1">
+        <div class="ph"><img src="fotos/foto5.jpg" alt="Monserratt"
+          onerror="this.closest('.polaroid').hidden=true"></div>
+        <figcaption>tú, tal cual eres</figcaption>
+        <svg class="bit br" viewBox="-12 -12 24 24" aria-hidden="true"><use href="#mini" style="color:#cdb4f5" transform="translate(0,0) rotate(0) scale(1.05)"/></svg>
+      </figure><div class="bloom right" style="--mo:3"><button class="flower-sticker solo" type="button" data-name="Tulipán morado" data-msg="El morado es el color de la realeza. Para que sepas que te mereces que te traten como reina. 👑" aria-label="Tulipán morado: toca para leer"><svg viewBox="-30 -30 60 60" aria-hidden="true"><use href="#tulip" style="color:#9b5de5" transform="translate(0,23) rotate(0) scale(1.0)"/></svg></button><svg class="heart-deco small" viewBox="-18 -16 36 30" aria-hidden="true"><use href="#heart" transform="translate(0,0) rotate(0) scale(1.0)"/></svg><button class="flower-sticker solo" type="button" data-name="Margarita" data-msg="Eres divina" aria-label="Margarita: toca para leer"><svg viewBox="-30 -30 60 60" aria-hidden="true"><use href="#daisy" transform="translate(0,0) rotate(0) scale(1.12)"/></svg></button><svg class="bit loose" viewBox="-12 -12 24 24" aria-hidden="true"><use href="#mini" style="color:#ffffff" transform="translate(0,0) rotate(0) scale(1.05)"/></svg></div>
+      <figure class="polaroid right tape-c" style="--rot:2deg;--mo:2">
+        <div class="ph"><img src="fotos/foto6.jpg" alt="Monserratt"
+          onerror="this.closest('.polaroid').hidden=true"></div>
+        <figcaption>siempre ♡</figcaption>
+        <svg class="bit bl" viewBox="-12 -12 24 24" aria-hidden="true"><use href="#mini" style="color:#f7a8c0" transform="translate(0,0) rotate(0) scale(1.05)"/></svg>
+      </figure><div class="bloom left" style="--mo:4"><button class="flower-sticker solo" type="button" data-name="Tulipán rosado" data-msg="Tienes la resiliencia para salir adelante" aria-label="Tulipán rosado: toca para leer"><svg viewBox="-30 -30 60 60" aria-hidden="true"><use href="#tulip" style="color:#f48fb1" transform="translate(0,23) rotate(0) scale(1.0)"/></svg></button><svg class="heart-deco small" viewBox="-18 -16 36 30" aria-hidden="true"><use href="#heart" transform="translate(0,0) rotate(0) scale(1.0)"/></svg><button class="flower-sticker solo" type="button" data-name="Tulipán blanco" data-msg="Eres divertida" aria-label="Tulipán blanco: toca para leer"><svg viewBox="-30 -30 60 60" aria-hidden="true"><use href="#tulip" style="color:#fbfaf3" transform="translate(0,23) rotate(0) scale(1.0)"/></svg></button><svg class="bit loose" viewBox="-12 -12 24 24" aria-hidden="true"><use href="#mini" style="color:#cdb4f5" transform="translate(0,0) rotate(0) scale(1.05)"/></svg></div>
+      <figure class="polaroid left tape-l" style="--rot:-4deg;--mo:5">
+        <div class="ph"><img src="fotos/foto7.jpg" alt="Monserratt"
+          onerror="this.closest('.polaroid').hidden=true"></div>
+        <figcaption>hermosa</figcaption>
+        <svg class="bit br" viewBox="-18 -16 36 30" aria-hidden="true"><use href="#heart" transform="translate(0,0) rotate(0) scale(1.0)"/></svg>
+      </figure><div class="bloom right" style="--mo:7"><button class="flower-sticker solo" type="button" data-name="Paniculata" data-msg="Eres inteligente" aria-label="Paniculata: toca para leer"><svg viewBox="-30 -30 60 60" aria-hidden="true"><use href="#gyp" transform="translate(0,-2) rotate(0) scale(1.25)"/></svg></button><svg class="heart-deco small" viewBox="-18 -16 36 30" aria-hidden="true"><use href="#heart" transform="translate(0,0) rotate(0) scale(1.0)"/></svg><button class="flower-sticker solo" type="button" data-name="Margarita" data-msg="Tienes una personalidad única" aria-label="Margarita: toca para leer"><svg viewBox="-30 -30 60 60" aria-hidden="true"><use href="#daisy" transform="translate(0,0) rotate(0) scale(1.12)"/></svg></button><svg class="bit loose" viewBox="-12 -12 24 24" aria-hidden="true"><use href="#mini" style="color:#f48fb1" transform="translate(0,0) rotate(0) scale(1.05)"/></svg></div>
+      <figure class="polaroid right tape-r" style="--rot:3deg;--mo:6">
+        <div class="ph"><img src="fotos/foto8.jpg" alt="Monserratt"
+          onerror="this.closest('.polaroid').hidden=true"></div>
+        <figcaption>mi niña linda</figcaption>
+        <svg class="bit bl" viewBox="-12 -12 24 24" aria-hidden="true"><use href="#mini" style="color:#ffffff" transform="translate(0,0) rotate(0) scale(1.05)"/></svg>
+      </figure><div class="bloom left" style="--mo:8"><button class="flower-sticker solo" type="button" data-name="Rosa blanca" data-msg="Tienes un corazón enorme" aria-label="Rosa blanca: toca para leer"><svg viewBox="-30 -30 60 60" aria-hidden="true"><use href="#leaf" transform="translate(4,6) rotate(30) scale(0.5)"/><use href="#rose" style="color:#fbfbf8" transform="translate(0,0) rotate(0) scale(1.45)"/></svg></button><svg class="heart-deco small" viewBox="-18 -16 36 30" aria-hidden="true"><use href="#heart" transform="translate(0,0) rotate(0) scale(1.0)"/></svg><button class="flower-sticker solo" type="button" data-name="Margarita" data-msg="Eres hermosa desde lo sencillo hasta lo complejo" aria-label="Margarita: toca para leer"><svg viewBox="-30 -30 60 60" aria-hidden="true"><use href="#daisy" transform="translate(0,0) rotate(0) scale(1.12)"/></svg></button><svg class="bit loose" viewBox="-12 -12 24 24" aria-hidden="true"><use href="#mini" style="color:#ffffff" transform="translate(0,0) rotate(0) scale(1.05)"/></svg></div>
+    </div>
+    </main>
+
+    <!-- ===== Más fotos, debajo de la carta ===== -->
+    
+    <section class="gallery" aria-label="Más fotos">
+      <figure class="polaroid left tape-c" style="--rot:-3deg;--mo:0">
+        <div class="ph"><img src="fotos/foto9.jpg" alt="Monserratt"
+          onerror="this.closest('.polaroid').hidden=true"></div>
+        <figcaption>linda</figcaption>
+        <svg class="bit br" viewBox="-12 -12 24 24" aria-hidden="true"><use href="#mini" style="color:#f48fb1" transform="translate(0,0) rotate(0) scale(1.05)"/></svg>
+      </figure>
+      <figure class="polaroid right tape-l" style="--rot:2deg;--mo:0">
+        <div class="ph"><img src="fotos/foto10.jpg" alt="Monserratt"
+          onerror="this.closest('.polaroid').hidden=true"></div>
+        <figcaption>única</figcaption>
+        <svg class="bit bl" viewBox="-18 -16 36 30" aria-hidden="true"><use href="#heart" transform="translate(0,0) rotate(0) scale(1.0)"/></svg>
+      </figure>
+      <figure class="polaroid left tape-r" style="--rot:-2deg;--mo:0">
+        <div class="ph"><img src="fotos/foto11.jpg" alt="Monserratt"
+          onerror="this.closest('.polaroid').hidden=true"></div>
+        <figcaption>esos ojitos</figcaption>
+        <svg class="bit br" viewBox="-12 -12 24 24" aria-hidden="true"><use href="#mini" style="color:#cdb4f5" transform="translate(0,0) rotate(0) scale(1.05)"/></svg>
+      </figure>
+      <figure class="polaroid right tape-c" style="--rot:3deg;--mo:0">
+        <div class="ph"><img src="fotos/foto12.jpg" alt="Monserratt"
+          onerror="this.closest('.polaroid').hidden=true"></div>
+        <figcaption>♡</figcaption>
+        <svg class="bit bl" viewBox="-18 -16 36 30" aria-hidden="true"><use href="#heart" transform="translate(0,0) rotate(0) scale(1.0)"/></svg>
+      </figure>
+      <figure class="polaroid dream tape-c" style="--rot:-1.5deg">
+        <div class="ph empty">
+          <svg viewBox="0 0 48 40" aria-hidden="true"><rect x="3" y="9" width="42" height="28" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 9 L19 4 H29 L32 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="24" cy="23" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="38" cy="15" r="1.6" fill="currentColor"/></svg>
+          <!-- ✏️ Texto del cuadro vacío -->
+          <p>Aquí van todas las fotos que siempre soñaré sacarte… y que en otra vida sí lo estoy haciendo</p>
+        </div>
+        <figcaption>en otra vida ♡</figcaption>
+      </figure>
+    </section>
+
+    <footer>
+        <svg class="corner bl" viewBox="0 0 280 280" aria-hidden="true"><use href="#leaf" transform="translate(0,0) rotate(4) scale(2.6)"/><use href="#leaf" transform="translate(0,0) rotate(20) scale(2.9)"/><use href="#leaf" transform="translate(0,0) rotate(37) scale(2.4)"/><use href="#leaf" transform="translate(0,0) rotate(55) scale(2.8)"/><use href="#leaf" transform="translate(0,0) rotate(72) scale(2.5)"/><use href="#leaf" transform="translate(0,0) rotate(88) scale(2.3)"/><use href="#leaf" transform="translate(120,60) rotate(15) scale(1.4)"/><use href="#leaf" transform="translate(70,120) rotate(70) scale(1.4)"/><use href="#leaf" transform="translate(150,120) rotate(45) scale(1.2)"/><use href="#gyp" transform="translate(205,40) rotate(100) scale(1.3)"/><use href="#gyp" transform="translate(40,210) rotate(175) scale(1.3)"/><use href="#gyp" transform="translate(160,165) rotate(140) scale(1.1)"/><use href="#sunflower" transform="translate(150,36) rotate(10) scale(0.78)"/><use href="#tulip" style="color:#9b5de5" transform="translate(190,92) rotate(118) scale(0.85)"/><use href="#rose" style="color:#fbfbf8" transform="translate(96,50) rotate(20) scale(1.55)"/><use href="#rose" style="color:#c8102e" transform="translate(46,102) rotate(-30) scale(1.5)"/><use href="#lily" transform="translate(128,118) rotate(15) scale(0.62)"/><use href="#tulip" style="color:#f48fb1" transform="translate(92,168) rotate(150) scale(0.85)"/><use href="#daisy" transform="translate(30,165) rotate(0) scale(1.05)"/><use href="#daisy" transform="translate(238,30) rotate(0) scale(0.8)"/><use href="#tulip" style="color:#d62839" transform="translate(26,232) rotate(168) scale(0.7)"/><use href="#mini" style="color:#f7a8c0" transform="translate(175,150) rotate(0) scale(1.0)"/><use href="#mini" style="color:#ffffff" transform="translate(60,200) rotate(20) scale(0.9)"/><use href="#mini" style="color:#f48fb1" transform="translate(230,78) rotate(10) scale(0.85)"/><use href="#mini" style="color:#cdb4f5" transform="translate(112,205) rotate(0) scale(0.8)"/><use href="#heart" transform="translate(205,150) rotate(12) scale(0.9)"/></svg>
+        <svg class="corner br" viewBox="0 0 280 280" aria-hidden="true"><use href="#leaf" transform="translate(0,0) rotate(4) scale(2.6)"/><use href="#leaf" transform="translate(0,0) rotate(20) scale(2.9)"/><use href="#leaf" transform="translate(0,0) rotate(37) scale(2.4)"/><use href="#leaf" transform="translate(0,0) rotate(55) scale(2.8)"/><use href="#leaf" transform="translate(0,0) rotate(72) scale(2.5)"/><use href="#leaf" transform="translate(0,0) rotate(88) scale(2.3)"/><use href="#leaf" transform="translate(120,60) rotate(15) scale(1.4)"/><use href="#leaf" transform="translate(70,120) rotate(70) scale(1.4)"/><use href="#leaf" transform="translate(150,120) rotate(45) scale(1.2)"/><use href="#gyp" transform="translate(205,40) rotate(100) scale(1.3)"/><use href="#gyp" transform="translate(40,210) rotate(175) scale(1.3)"/><use href="#gyp" transform="translate(160,165) rotate(140) scale(1.1)"/><use href="#sunflower" transform="translate(150,36) rotate(10) scale(0.78)"/><use href="#tulip" style="color:#9b5de5" transform="translate(190,92) rotate(118) scale(0.85)"/><use href="#rose" style="color:#fbfbf8" transform="translate(96,50) rotate(20) scale(1.55)"/><use href="#rose" style="color:#c8102e" transform="translate(46,102) rotate(-30) scale(1.5)"/><use href="#lily" transform="translate(128,118) rotate(15) scale(0.62)"/><use href="#tulip" style="color:#f48fb1" transform="translate(92,168) rotate(150) scale(0.85)"/><use href="#daisy" transform="translate(30,165) rotate(0) scale(1.05)"/><use href="#daisy" transform="translate(238,30) rotate(0) scale(0.8)"/><use href="#tulip" style="color:#d62839" transform="translate(26,232) rotate(168) scale(0.7)"/><use href="#mini" style="color:#f7a8c0" transform="translate(175,150) rotate(0) scale(1.0)"/><use href="#mini" style="color:#ffffff" transform="translate(60,200) rotate(20) scale(0.9)"/><use href="#mini" style="color:#f48fb1" transform="translate(230,78) rotate(10) scale(0.85)"/><use href="#mini" style="color:#cdb4f5" transform="translate(112,205) rotate(0) scale(0.8)"/><use href="#heart" transform="translate(205,150) rotate(12) scale(0.9)"/></svg>
+        <p>hecho para ti, preciosa ♥</p>
+    </footer>
+
+    <div class="note" id="note" role="status" aria-live="polite">
+        <button type="button" aria-label="Cerrar">×</button>
+        <b></b><span></span><small></small>
     </div>
 
     <script>
@@ -468,16 +713,15 @@
             // Corazoncitos por las orillas de la página
             function edgeHeart() {
                 var w = window.innerWidth, hgt = window.innerHeight;
-                var band = Math.max(18, Math.min(70, w * 0.08));
+                var band = Math.max(18, Math.min(70, w * 0.06));
                 var left = Math.random() < 0.5;
                 var x = left ? rand(2, band) : rand(w - band - 14, w - 16);
-                var y = rand(hgt * 0.1, hgt * 0.98);
-                heart(x, y);
+                heart(x, rand(hgt * 0.1, hgt * 0.98));
             }
 
             if (!reduce) {
-                setInterval(edgeHeart, 380);
-                for (var i = 0; i < 8; i++) setTimeout(edgeHeart, i * 120);
+                setInterval(edgeHeart, 650);
+                for (var i = 0; i < 6; i++) setTimeout(edgeHeart, i * 150);
 
                 // Al tocar la pantalla, salen corazoncitos
                 document.addEventListener('pointerdown', function (e) {
@@ -491,22 +735,65 @@
                 });
             }
 
+            // Canción: suena al primer toque en la página o con el botón
+            var song = document.getElementById('song');
+            var btn = document.getElementById('music');
+            var started = false;
+            function setPlaying(on) {
+                btn.classList.toggle('playing', on);
+                btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+                btn.setAttribute('aria-label', on ? 'Pausar canción' : 'Reproducir canción');
+            }
+            function play() {
+                var p = song.play();
+                if (p && p.catch) p.catch(function (err) { if (err && err.name === 'NotSupportedError') noSong(); });
+            }
+            song.addEventListener('play', function () { setPlaying(true); });
+            song.addEventListener('pause', function () { setPlaying(false); });
+            function noSong() { btn.hidden = true; }
+            song.addEventListener('error', noSong);
+            if (song.error || song.networkState === 3) noSong();
+            btn.addEventListener('click', function (e) {
+                e.stopPropagation();
+                started = true;
+                if (song.paused) play(); else song.pause();
+            });
+            document.addEventListener('pointerdown', function (e) {
+                if (started || e.target.closest('#music')) return;
+                started = true;
+                song.volume = 0.8;
+                play();
+            });
+            play(); // algunos navegadores lo permiten de inmediato
+
             // Mensajito de cada flor
             var note = document.getElementById('note');
-            var picked = null;
-            var counter = document.getElementById('counter');
-            document.querySelectorAll('.flower').forEach(function (f) {
+            var nb = note.querySelector('b'), ns = note.querySelector('span'), nc = note.querySelector('small');
+            var timer = null;
+
+            function visibleFlowers() {
+                return Array.prototype.filter.call(document.querySelectorAll('.flower-sticker'), function (f) {
+                    return f.offsetParent !== null;
+                });
+            }
+
+            function hide() { note.classList.remove('show'); }
+            note.querySelector('button').addEventListener('click', hide);
+
+            document.querySelectorAll('.flower-sticker').forEach(function (f) {
                 f.addEventListener('click', function () {
-                    if (picked) picked.classList.remove('picked');
-                    picked = f; f.classList.add('picked');
-                    note.classList.add('swap');
-                    setTimeout(function () {
-                        note.innerHTML = '<b>' + f.dataset.name + '</b><span>' + f.dataset.msg + '</span>';
-                        f.dataset.seen = '1';
-                        var total = document.querySelectorAll('.flower').length, seen = document.querySelectorAll('.flower[data-seen]').length;
-                        counter.textContent = seen < total ? (' flores para usted 🌷') : '¡Encontraste todos los mensajes! Te quiero mucho ♥';
-                        note.classList.remove('swap');
-                    }, 250);
+                    f.classList.add('seen');
+                    nb.textContent = f.dataset.name;
+                    ns.textContent = f.dataset.msg;
+                    var all = visibleFlowers(), seen = all.filter(function (x) { return x.classList.contains('seen'); }).length;
+                    nc.textContent = seen < all.length
+                        ? seen + ' de ' + all.length + ' flores para usted 🌷'
+                        : '¡Encontraste todos los mensajes! Te quiero mucho ♥';
+                    note.classList.remove('show');
+                    void note.offsetWidth;
+                    note.classList.add('show');
+                    clearTimeout(timer);
+                    timer = setTimeout(hide, 9000);
                 });
             });
         })();
