@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Para Monserratt</title>
+    <meta name="description" content="Para la mujer más hermosa, inteligente y valiente.">
+
+    <!-- Icono de la pestaña: un tulipán rojo -->
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23f3e9dd'/%3E%3Cpath d='M16 30 L16 18' stroke='%234f7f47' stroke-width='2'/%3E%3Cpath d='M16 20 C9 19 8 10 10 5 C12 8 14 8 16 6 C18 8 20 8 22 5 C24 10 23 19 16 20Z' fill='%23d62839'/%3E%3C/svg%3E">
+
+    <!-- Tarjeta al compartir el link por WhatsApp / Instagram -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Para ti 🌷">
+    <meta property="og:description" content="Para la mujer más hermosa, inteligente y valiente.">
+    <meta property="og:url" content="https://joako1010.github.io/para-monserratt/">
+    <meta name="twitter:card" content="summary">
+
+    <!-- Tipografías:
+         · Mrs Saint Delafield → título y firma (manuscrita elegante)
+         · Caveat → la carta (letra a mano, se lee fácil)
+         · Cormorant Garamond → detalles pequeños -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Lora:ital@0;1&family=Mrs+Saint+Delafield&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --script: 'Mrs Saint Delafield', 'Great Vibes', cursive;
+            --hand: 'Caveat', 'Segoe Print', cursive;
+            --serif: 'Cormorant Garamond', 'Lora', Georgia, serif;
+
+            --paper-bg: #f3e9dd;
+            --wine: #7a2e43;
+            --rose: #c8506e;
+            --ink: #283a6b;          /* tinta de lápiz pasta azul */
+            --rule: #bcd3ea;         /* líneas del cuaderno */
+            --margin-red: rgba(226, 104, 120, .6);
+
+            --line: 34px;            /* alto de cada renglón */
+            --hand-size: 24px;
+        }
+
+        * { box-sizing: border-box; }
+        html, body { margin: 0; }
+
+        body {
+            min-height: 100vh;
+            color: var(--ink);
+            font-family: var(--hand);
+            background-color: var(--paper-bg);
+            background-image:
+                radial-gradient(ellipse 60% 40% at 10% 0%, rgba(255, 255, 255, .55), transparent 70%),
+                radial-gradient(ellipse 50% 35% at 95% 30%, rgba(246, 201, 211, .35), transparent 70%),
+                radial-gradient(ellipse 55% 40% at 0% 75%, rgba(246, 201, 211, .28), transparent 70%),
+                radial-gradient(ellipse 60% 40% at 100% 100%, rgba(255, 255, 255, .45), transparent 70%),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .33 0 0 0 0 .2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+        /* ---------- Flores alrededor de la página ---------- */
+        .vine {
+            position: fixed;
+            top: 0;
+            width: 70px;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 0;
+            display: none;
+        }
+        .vine.vl { left: 6px; }
+        .vine.vr { right: 6px; transform: scaleX(-1); }
+        @media (min-width: 1300px) { .vine { display: block; } }
+
+        /* ---------- Encabezado ---------- */
+        header, footer { overflow-x: clip; }
+
+        header {
+            position: relative;
+            text-align: center;
+            padding: clamp(46px, 7vw, 80px) clamp(18px, 12vw, 200px) clamp(16px, 3vw, 30px);
+        }
+
+        .eyebrow {
+            font-family: var(--serif);
+            letter-spacing: .32em;
+            text-transform: uppercase;
+            font-size: 14px;
+            color: var(--rose);
+            margin: 0 0 6px;
+        }
+
+        h1 {
+            font-family: var(--script);
+            font-weight: 400;
+            font-size: clamp(46px, 7.2vw, 96px);
+            line-height: 1.05;
+            color: var(--wine);
+            max-width: 1000px;
+            margin: 0 auto;
+            text-wrap: balance;
+            text-shadow: 0 1px 0 rgba(255, 255, 255, .6);
+        }
+
+        .flourish { display: block; width: min(320px, 70%); margin: 10px auto 0; }
+
+        /* ---------- Distribución: cuaderno a la izquierda, fotos a la derecha ---------- */
+        .layout {
+            position: relative;
+            z-index: 2;
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 10px 24px 40px;
+            display: grid;
+            grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+            grid-template-areas: "letter a" "letter b";
+            column-gap: clamp(32px, 5vw, 64px);
+        }
+
+        /* ---------- Hoja de cuaderno ---------- */
+        .notebook {
+            grid-area: letter;
+            position: relative;
+            --margin: 78px;
+            background-color: #fffdf7;
+            background-image:
+                linear-gradient(90deg, transparent calc(var(--margin) - 2px), var(--margin-red) calc(var(--margin) - 2px), var(--margin-red) var(--margin), transparent var(--margin)),
+                repeating-linear-gradient(180deg, transparent 0, transparent calc(var(--line) - 1px), var(--rule) calc(var(--line) - 1px), var(--rule) var(--line));
+            background-position: 0 0, 0 calc(var(--line) * -0.2);
+            padding: calc(var(--line) * 2) clamp(20px, 3.5vw, 40px) calc(var(--line) * 2) calc(var(--margin) + 16px);
+            border-radius: 3px;
+            box-shadow:
+                0 1px 2px rgba(0, 0, 0, .06),
+                0 22px 40px -22px rgba(70, 45, 25, .5),
+                6px 6px 0 -1px #f7f2e8,
+                6px 6px 0 0 rgba(0, 0, 0, .06);
+            transform: rotate(-0.6deg);
+            font-size: var(--hand-size);
+            font-weight: 500;
+            line-height: var(--line);
+            color: var(--ink);
+        }
+
+        /* agujeros del cuaderno */
+        .notebook::before {
+            content: "";
+            position: absolute;
+            top: 0; bottom: 0; left: 14px;
+            width: 22px;
+            background: radial-gradient(circle at 50% 50%, #e6d9c7 0 6.5px, rgba(0, 0, 0, .14) 7px, transparent 8.5px) 0 calc(var(--line) * .5) / 22px calc(var(--line) * 2) repeat-y;
+        }
+
+        /* cinta adhesiva */
+        .notebook::after {
+            content: "";
+            position: absolute;
+            top: -15px; left: 42%;
+            width: 130px; height: 32px;
+            background: rgba(246, 180, 196, .62);
+            transform: rotate(-3deg);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, .08);
+            clip-path: polygon(3% 0, 97% 4%, 100% 50%, 96% 100%, 2% 96%, 0 50%);
+        }
+
+        .notebook p { margin: 0 0 var(--line); }
+
+        .nb-date { text-align: right; color: var(--rose); margin: 0 !important; }
+
+        .greeting {
+            font-family: var(--script);
+            font-size: calc(var(--line) * 1.45);
+            line-height: calc(var(--line) * 2);
+            color: var(--wine);
+            font-weight: 400;
+        }
+
+        .signoff { text-align: right; margin-top: var(--line); }
+        .signoff p { margin: 0; }
+        .signoff .from-line {
+            font-family: var(--script);
+            font-size: calc(var(--line) * 1.6);
+            line-height: calc(var(--line) * 2);
+            color: var(--wine);
+            font-weight: 400;
+            padding-right: 12px;
+        }
+
+        /* ---------- Fotos estilo polaroid ---------- */
+        .photos {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            gap: 46px;
+            padding: 30px 0;
+        }
+        .group-a { grid-area: a; }
+        .group-b { grid-area: b; }
+
+        .polaroid {
+            position: relative;
+            width: 86%;
+            max-width: 360px;
+            margin: 0;
+            padding: 12px 12px 0;
+            background: #fffefb;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, .08), 0 16px 30px -16px rgba(70, 45, 25, .55);
+            transform: rotate(var(--rot, 0deg));
+            transition: transform .35s ease;
+        }
+        .polaroid[hidden] { display: none; }
+        .polaroid.left { align-self: flex-start; }
+        .polaroid.right { align-self: flex-end; }
+        .polaroid:hover { transform: rotate(0deg) scale(1.03); z-index: 3; }
+
+        .polaroid .ph {
+            aspect-ratio: 4 / 5;
+            overflow: hidden;
+            background: #ece5da;
+        }
+        .polaroid img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .polaroid figcaption {
+            font-family: var(--hand);
+            font-size: 22px;
+            line-height: 1.15;
+            text-align: center;
+            color: #4a3b48;
+            padding: 8px 6px 12px;
+            min-height: 48px;
+            text-wrap: balance;
+        }
+
+        /* cintas sobre las fotos */
+        .polaroid::before {
+            content: "";
+            position: absolute;
+            width: 92px; height: 26px;
+            background: rgba(255, 255, 255, .55);
+            box-shadow: 0 1px 2px rgba(0, 0, 0, .1);
+            backdrop-filter: blur(1px);
+            z-index: 2;
+        }
+        .polaroid.tape-l::before { top: -10px; left: -18px; transform: rotate(-35deg); }
+        .polaroid.tape-r::before { top: -10px; right: -18px; transform: rotate(35deg); }
+        .polaroid.tape-c::before { top: -13px; left: calc(50% - 46px); transform: rotate(-2deg); background: rgba(246, 180, 196, .6); }
+
+        /* flores-sticker que se pueden tocar */
+        .flower-sticker {
+            position: absolute;
+            z-index: 4;
+            width: 62px; height: 62px;
+            padding: 0;
+            border: 0;
+            background: none;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+            filter: drop-shadow(0 3px 3px rgba(60, 40, 20, .25));
+            animation: bob 4.5s ease-in-out infinite;
+        }
+        .flower-sticker svg { width: 100%; height: 100%; display: block; overflow: visible; }
+        .flower-sticker:hover, .flower-sticker:focus-visible { animation-play-state: paused; transform: scale(1.18); outline: none; }
+        .flower-sticker.seen { filter: drop-shadow(0 0 6px rgba(255, 255, 255, .95)) drop-shadow(0 3px 3px rgba(60, 40, 20, .25)); }
+        .flower-sticker.tr { top: -24px; right: -24px; }
+        .flower-sticker.solo { position: relative; width: 70px; height: 70px; }
+
+        @keyframes bob {
+            0%, 100% { transform: translateY(0) rotate(-4deg); }
+            50% { transform: translateY(-4px) rotate(4deg); }
+        }
+
+        /* grupitos de flores entre las fotos */
+        .bloom { display: flex; align-items: center; gap: 6px; }
+        .bloom.left { align-self: flex-start; margin-left: 8%; }
+        .bloom.right { align-self: flex-end; margin-right: 8%; }
+        .bloom .flower-sticker:nth-child(3) { margin-top: 26px; animation-delay: -2.2s; }
+        .heart-deco { width: 30px; height: auto; transform: rotate(12deg) translateY(-12px); filter: drop-shadow(0 2px 2px rgba(120, 0, 20, .2)); }
+        .bit { position: absolute; width: 30px; height: auto; z-index: 3; filter: drop-shadow(0 2px 2px rgba(60, 40, 20, .25)); }
+        .bit.loose { position: static; width: 22px; transform: translateY(16px); }
+        .polaroid .bit.br { right: -12px; bottom: 30px; transform: rotate(14deg); }
+        .polaroid .bit.bl { left: -12px; bottom: 30px; transform: rotate(-14deg); }
+
+        /* ---------- Mensaje de cada flor ---------- */
+        .note {
+            position: fixed;
+            left: 50%;
+            bottom: max(18px, env(safe-area-inset-bottom));
+            z-index: 20;
+            width: min(92vw, 420px);
+            padding: 14px 44px 14px 20px;
+            background: #fffdf7;
+            border: 1px dashed rgba(200, 80, 110, .45);
+            border-radius: 14px;
+            box-shadow: 0 18px 40px -16px rgba(70, 45, 25, .55);
+            transform: translate(-50%, 140%);
+            opacity: 0;
+            transition: transform .45s cubic-bezier(.34, 1.4, .64, 1), opacity .3s;
+            text-align: center;
+        }
+        .note.show { transform: translate(-50%, 0); opacity: 1; }
+        .note b { display: block; font-family: var(--script); font-weight: 400; font-size: 40px; line-height: 1.1; color: var(--wine); }
+        .note span { display: block; font-family: 'Lora', Georgia, serif; font-size: 15px; line-height: 1.55; color: #4a5470; }
+        .note small { display: block; margin-top: 6px; font-family: var(--hand); font-size: 18px; color: var(--rose); }
+        .note button {
+            position: absolute; top: 6px; right: 8px;
+            width: 32px; height: 32px;
+            border: 0; background: none; cursor: pointer;
+            font-size: 22px; color: #a08a92;
+        }
+
+        /* ---------- Fotos de abajo ---------- */
+        .gallery-title {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin: 60px auto 0;
+            padding: 0 20px;
+            text-align: center;
+            font-family: var(--script);
+            font-weight: 400;
+            font-size: clamp(38px, 5.4vw, 66px);
+            line-height: 1.15;
+            color: var(--wine);
+            text-wrap: balance;
+        }
+        .gallery {
+            position: relative;
+            z-index: 2;
+            max-width: 1100px;
+            margin: 30px auto 0;
+            padding: 20px 24px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 50px 46px;
+        }
+        .gallery .polaroid { width: 290px; align-self: auto; }
+        .gallery .polaroid:nth-child(2) { margin-top: 34px; }
+        .gallery .polaroid:nth-child(4) { margin-top: 20px; }
+
+        .dream .ph.empty {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            padding: 22px;
+            background: repeating-linear-gradient(135deg, #f8f2ea 0 12px, #f4ece2 12px 24px);
+            outline: 2px dashed rgba(200, 80, 110, .45);
+            outline-offset: -12px;
+            text-align: center;
+            color: #b7798a;
+        }
+        .dream .ph.empty svg { width: 52px; height: auto; opacity: .8; }
+        .dream .ph.empty p {
+            margin: 0;
+            font-family: var(--hand);
+            font-size: 23px;
+            line-height: 1.25;
+            color: var(--wine);
+        }
+
+        /* ---------- Botón de la canción ---------- */
+        .music {
+            position: fixed;
+            top: 14px; right: 14px;
+            z-index: 25;
+            width: 54px; height: 54px;
+            padding: 0;
+            border: 3px solid #fffdf7;
+            border-radius: 50%;
+            background: none;
+            cursor: pointer;
+            box-shadow: 0 6px 16px -6px rgba(60, 30, 30, .55);
+            -webkit-tap-highlight-color: transparent;
+        }
+        .music[hidden] { display: none; }
+        .music svg { width: 100%; height: 100%; display: block; border-radius: 50%; }
+        .music.playing svg { animation: spin 4s linear infinite; }
+        .music .note-icon {
+            position: absolute;
+            right: -6px; bottom: -6px;
+            width: 22px; height: 22px;
+            border-radius: 50%;
+            background: #fffdf7;
+            color: var(--rose);
+            font: 600 15px/22px Georgia, serif;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, .15);
+        }
+        .music:not(.playing)::after {
+            content: "";
+            position: absolute;
+            inset: -6px;
+            border-radius: 50%;
+            border: 2px solid rgba(200, 80, 110, .5);
+            animation: ping 2s ease-out infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        @keyframes ping { from { transform: scale(.9); opacity: 1; } to { transform: scale(1.35); opacity: 0; } }
+
+        /* ---------- Pie ---------- */
+        footer {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px 60px;
+        }
+        footer p {
+            margin: 0;
+            font-family: var(--serif);
+            font-size: 13px;
+            letter-spacing: .22em;
+            text-transform: uppercase;
+            color: #8a6a6f;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ---------- Corazoncitos ---------- */
+        .hearts { position: fixed; inset: 0; pointer-events: none; z-index: 15; overflow: hidden; }
+        .heart-float {
+            position: absolute;
+            line-height: 1;
+            animation: heartUp var(--dur, 4s) ease-out forwards;
+            text-shadow: 0 1px 2px rgba(80, 40, 40, .15);
+        }
+        @keyframes heartUp {
+            0% { transform: translate(0, 0) scale(.3) rotate(0deg); opacity: 0; }
+            15% { opacity: .95; transform: translate(calc(var(--dx) * .3), -15px) scale(1) rotate(calc(var(--rot) * .3)); }
+            55% { transform: translate(calc(var(--dx) * -.4), calc(var(--dy) * .55)) scale(1) rotate(calc(var(--rot) * -.5)); }
+            100% { transform: translate(var(--dx), var(--dy)) scale(.6) rotate(var(--rot)); opacity: 0; }
+        }
+
+        /* ---------- Celular / pantallas angostas ---------- */
+        @media (max-width: 860px) {
+            :root { --line: 30px; --hand-size: 21px; }
+            .layout {
+                grid-template-columns: minmax(0, 1fr);
+                grid-template-areas: "a" "letter" "b";
+                padding-inline: 14px;
+            }
+            .notebook { --margin: 50px; transform: none; padding-right: 16px; }
+            .notebook::before { left: 6px; width: 18px; background-size: 18px calc(var(--line) * 2); }
+            .photos {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 26px 18px;
+                align-items: center;
+                justify-items: center;
+                padding: 26px 14px 40px;
+            }
+            .photos > * { order: var(--mo, 0); }
+            .polaroid { width: 100%; padding: 8px 8px 0; }
+            .polaroid.left, .polaroid.right, .bloom.left, .bloom.right { align-self: auto; margin: 0; }
+            .polaroid figcaption { font-size: 16px; min-height: 38px; padding: 6px 2px 10px; }
+            .flower-sticker { width: 50px; height: 50px; }
+            .flower-sticker.solo { width: 48px; height: 48px; }
+            .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 34px 18px; padding: 10px 14px; overflow-x: clip; }
+            .gallery .polaroid { width: 100%; margin-top: 0 !important; }
+            .gallery .dream { grid-column: 1 / -1; width: 66%; justify-self: center; }
+            .dream .ph.empty p { font-size: 20px; }
+            .gallery-title { margin-top: 10px; }
+            .music { width: 46px; height: 46px; top: 10px; right: 10px; }
+            .bit.loose { display: none; }
+            .layout { overflow-x: clip; }
+            .flower-sticker.tr { top: -18px; right: -14px; }
+
+        }
+
+        @media (max-width: 420px) {
+            header { padding-inline: 16px; padding-top: 70px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .flower-sticker, .heart-float, .music svg, .music::after { animation: none !important; }
+            .hearts { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false"><defs><linearGradient id="lilyGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="-46">
+    <stop offset="0" stop-color="#c2255c"/>
+    <stop offset=".55" stop-color="#f06595"/>
+    <stop offset="1" stop-color="#fff0f5"/>
+  </linearGradient><g id="sunflower">
+  <g fill="#e39a0c"><ellipse cx="0" cy="-27" rx="7" ry="19" transform="rotate(12.9)"/><ellipse cx="0" cy="-27" rx="7" ry="19" transform="rotate(38.6)"/><ellipse cx="0" cy="-27" rx="7" ry="19" transform="rotate(64.3)"/><ellipse cx="0" cy="-27" rx="7" ry="19" transform="rotate(90.0)"/><ellipse cx="0" cy="-27" rx="7" ry="19" transform="rotate(115.7)"/><ellipse cx="0" cy="-27" rx="7" ry="19" transform="rotate(141.4)"/><ellipse cx="0" cy="-27" rx="7" ry="19" transform="rotate(167.1)"/><ellipse cx="0" cy="-27" rx="7" ry="19" transform="rotate(192.9)"/><ellipse cx="0" cy="-27" rx="7" ry="19" transform="rotate(218.6)"/><ellipse cx="0" cy="-27" rx="7" ry="19" transform="rotate(244.3)"/><ellipse cx="0" cy="-27" rx="7" ry="19" transform="rotate(270.0)"/><ellipse cx="0" cy="-27" rx="7" ry="19" transform="rotate(295.7)"/><ellipse cx="0" cy="-27" rx="7" ry="19" transform="rotate(321.4)"/><ellipse cx="0" cy="-27" rx="7" ry="19" transform="rotate(347.1)"/></g>
+  <g fill="#f9c41f"><ellipse cx="0" cy="-26" rx="6.5" ry="20" transform="rotate(0.0)"/><ellipse cx="0" cy="-26" rx="6.5" ry="20" transform="rotate(25.7)"/><ellipse cx="0" cy="-26" rx="6.5" ry="20" transform="rotate(51.4)"/><ellipse cx="0" cy="-26" rx="6.5" ry="20" transform="rotate(77.1)"/><ellipse cx="0" cy="-26" rx="6.5" ry="20" transform="rotate(102.9)"/><ellipse cx="0" cy="-26" rx="6.5" ry="20" transform="rotate(128.6)"/><ellipse cx="0" cy="-26" rx="6.5" ry="20" transform="rotate(154.3)"/><ellipse cx="0" cy="-26" rx="6.5" ry="20" transform="rotate(180.0)"/><ellipse cx="0" cy="-26" rx="6.5" ry="20" transform="rotate(205.7)"/><ellipse cx="0" cy="-26" rx="6.5" ry="20" transform="rotate(231.4)"/><ellipse cx="0" cy="-26" rx="6.5" ry="20" transform="rotate(257.1)"/><ellipse cx="0" cy="-26" rx="6.5" ry="20" transform="rotate(282.9)"/><ellipse cx="0" cy="-26" rx="6.5" ry="20" transform="rotate(308.6)"/><ellipse cx="0" cy="-26" rx="6.5" ry="20" transform="rotate(334.3)"/></g>
+  <circle r="18" fill="#6e4520"/>
+  <circle r="13" fill="#4a2c14"/>
+  <circle r="15.5" fill="none" stroke="#9a6630" stroke-width="2" stroke-dasharray="1.5 2.6"/>
+  <circle r="9" fill="none" stroke="#7a4d22" stroke-width="1.6" stroke-dasharray="1.2 2.2"/>
+</g>
+<g id="daisy">
+  <g fill="#ffffff" stroke="#dfe7ef" stroke-width=".6"><ellipse cx="0" cy="-13" rx="3.6" ry="11.5" transform="rotate(0.0)"/><ellipse cx="0" cy="-13" rx="3.6" ry="11.5" transform="rotate(20.0)"/><ellipse cx="0" cy="-13" rx="3.6" ry="11.5" transform="rotate(40.0)"/><ellipse cx="0" cy="-13" rx="3.6" ry="11.5" transform="rotate(60.0)"/><ellipse cx="0" cy="-13" rx="3.6" ry="11.5" transform="rotate(80.0)"/><ellipse cx="0" cy="-13" rx="3.6" ry="11.5" transform="rotate(100.0)"/><ellipse cx="0" cy="-13" rx="3.6" ry="11.5" transform="rotate(120.0)"/><ellipse cx="0" cy="-13" rx="3.6" ry="11.5" transform="rotate(140.0)"/><ellipse cx="0" cy="-13" rx="3.6" ry="11.5" transform="rotate(160.0)"/><ellipse cx="0" cy="-13" rx="3.6" ry="11.5" transform="rotate(180.0)"/><ellipse cx="0" cy="-13" rx="3.6" ry="11.5" transform="rotate(200.0)"/><ellipse cx="0" cy="-13" rx="3.6" ry="11.5" transform="rotate(220.0)"/><ellipse cx="0" cy="-13" rx="3.6" ry="11.5" transform="rotate(240.0)"/><ellipse cx="0" cy="-13" rx="3.6" ry="11.5" transform="rotate(260.0)"/><ellipse cx="0" cy="-13" rx="3.6" ry="11.5" transform="rotate(280.0)"/><ellipse cx="0" cy="-13" rx="3.6" ry="11.5" transform="rotate(300.0)"/><ellipse cx="0" cy="-13" rx="3.6" ry="11.5" transform="rotate(320.0)"/><ellipse cx="0" cy="-13" rx="3.6" ry="11.5" transform="rotate(340.0)"/></g>
+  <circle r="6.5" fill="#f4c430"/>
+  <circle r="6.5" fill="none" stroke="#d99a16" stroke-width="1.2" stroke-dasharray="1 1.6"/>
+</g>
+<g id="tulip">
+  <path d="M0,0 C-17,-4 -21,-27 -14,-46 C-8,-37 -4,-35 0,-42 C4,-35 8,-37 14,-46 C21,-27 17,-4 0,0Z" fill="currentColor" stroke="#000" stroke-opacity=".1" stroke-width=".8"/>
+  <path d="M0,0 C-10,-6 -10,-30 0,-42 C10,-30 10,-6 0,0Z" fill="#000" opacity=".13"/>
+  <path d="M-10,-9 C-14,-19 -13,-31 -10,-39" stroke="#fff" stroke-opacity=".4" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+</g><g id="lily"><g transform="rotate(0)"><path d="M0,-2 C-12,-18 -9,-35 0,-46 C9,-35 12,-18 0,-2Z" fill="url(#lilyGrad)" stroke="#f3b3c8" stroke-width=".6"/><path d="M0,-6 L0,-38" stroke="#fff" stroke-opacity=".7" stroke-width="1.2"/><circle cx="-3" cy="-14" r="1" fill="#8e1846"/><circle cx="3" cy="-18" r="1" fill="#8e1846"/><circle cx="-2" cy="-22" r=".9" fill="#8e1846"/></g><g transform="rotate(60)"><path d="M0,-2 C-12,-18 -9,-35 0,-46 C9,-35 12,-18 0,-2Z" fill="url(#lilyGrad)" stroke="#f3b3c8" stroke-width=".6"/><path d="M0,-6 L0,-38" stroke="#fff" stroke-opacity=".7" stroke-width="1.2"/><circle cx="-3" cy="-14" r="1" fill="#8e1846"/><circle cx="3" cy="-18" r="1" fill="#8e1846"/><circle cx="-2" cy="-22" r=".9" fill="#8e1846"/></g><g transform="rotate(120)"><path d="M0,-2 C-12,-18 -9,-35 0,-46 C9,-35 12,-18 0,-2Z" fill="url(#lilyGrad)" stroke="#f3b3c8" stroke-width=".6"/><path d="M0,-6 L0,-38" stroke="#fff" stroke-opacity=".7" stroke-width="1.2"/><circle cx="-3" cy="-14" r="1" fill="#8e1846"/><circle cx="3" cy="-18" r="1" fill="#8e1846"/><circle cx="-2" cy="-22" r=".9" fill="#8e1846"/></g><g transform="rotate(180)"><path d="M0,-2 C-12,-18 -9,-35 0,-46 C9,-35 12,-18 0,-2Z" fill="url(#lilyGrad)" stroke="#f3b3c8" stroke-width=".6"/><path d="M0,-6 L0,-38" stroke="#fff" stroke-opacity=".7" stroke-width="1.2"/><circle cx="-3" cy="-14" r="1" fill="#8e1846"/><circle cx="3" cy="-18" r="1" fill="#8e1846"/><circle cx="-2" cy="-22" r=".9" fill="#8e1846"/></g><g transform="rotate(240)"><path d="M0,-2 C-12,-18 -9,-35 0,-46 C9,-35 12,-18 0,-2Z" fill="url(#lilyGrad)" stroke="#f3b3c8" stroke-width=".6"/><path d="M0,-6 L0,-38" stroke="#fff" stroke-opacity=".7" stroke-width="1.2"/><circle cx="-3" cy="-14" r="1" fill="#8e1846"/><circle cx="3" cy="-18" r="1" fill="#8e1846"/><circle cx="-2" cy="-22" r=".9" fill="#8e1846"/></g><g transform="rotate(300)"><path d="M0,-2 C-12,-18 -9,-35 0,-46 C9,-35 12,-18 0,-2Z" fill="url(#lilyGrad)" stroke="#f3b3c8" stroke-width=".6"/><path d="M0,-6 L0,-38" stroke="#fff" stroke-opacity=".7" stroke-width="1.2"/><circle cx="-3" cy="-14" r="1" fill="#8e1846"/><circle cx="3" cy="-18" r="1" fill="#8e1846"/><circle cx="-2" cy="-22" r=".9" fill="#8e1846"/></g><g transform="rotate(20)"><line x1="0" y1="0" x2="0" y2="-24" stroke="#e7d9a8" stroke-width="1.3"/><ellipse cx="0" cy="-24" rx="1.8" ry="3.2" fill="#b5531d"/></g><g transform="rotate(-25)"><line x1="0" y1="0" x2="0" y2="-22" stroke="#e7d9a8" stroke-width="1.3"/><ellipse cx="0" cy="-22" rx="1.8" ry="3.2" fill="#b5531d"/></g><g transform="rotate(75)"><line x1="0" y1="0" x2="0" y2="-25" stroke="#e7d9a8" stroke-width="1.3"/><ellipse cx="0" cy="-25" rx="1.8" ry="3.2" fill="#b5531d"/></g><g transform="rotate(-80)"><line x1="0" y1="0" x2="0" y2="-23" stroke="#e7d9a8" stroke-width="1.3"/><ellipse cx="0" cy="-23" rx="1.8" ry="3.2" fill="#b5531d"/></g><g transform="rotate(130)"><line x1="0" y1="0" x2="0" y2="-22" stroke="#e7d9a8" stroke-width="1.3"/><ellipse cx="0" cy="-22" rx="1.8" ry="3.2" fill="#b5531d"/></g><g transform="rotate(-140)"><line x1="0" y1="0" x2="0" y2="-24" stroke="#e7d9a8" stroke-width="1.3"/><ellipse cx="0" cy="-24" rx="1.8" ry="3.2" fill="#b5531d"/></g><circle r="3.5" fill="#9cc47a"/></g><g id="gyp"><g stroke="#7fa874" stroke-width=".9" fill="none" stroke-linecap="round"><path d="M0,30 Q-4.0,12 -8,-4"/><path d="M0,30 Q3.0,12 6,-6"/><path d="M0,30 Q0.0,12 0,-14"/><line x1="-8" y1="-4" x2="-3.7" y2="-4.2"/><line x1="6" y1="-6" x2="3.1" y2="-2.8"/><line x1="0" y1="-14" x2="1.4" y2="-8.9"/><line x1="-8" y1="-4" x2="-13.9" y2="-4.9"/><line x1="-8" y1="-4" x2="-13.2" y2="-3.4"/><line x1="-8" y1="-4" x2="-7.5" y2="-0.2"/><line x1="0" y1="-14" x2="-3.3" y2="-17.5"/><line x1="-8" y1="-4" x2="-8.5" y2="-2.8"/><line x1="0" y1="-14" x2="7.4" y2="-18.9"/><line x1="6" y1="-6" x2="2.8" y2="-9.3"/><line x1="6" y1="-6" x2="7.6" y2="1.4"/><line x1="6" y1="-6" x2="9.4" y2="-3.7"/><line x1="-8" y1="-4" x2="-6.8" y2="-1.7"/><line x1="0" y1="-14" x2="-8.7" y2="-15.8"/><line x1="-8" y1="-4" x2="-11.5" y2="-9.2"/><line x1="6" y1="-6" x2="4.6" y2="-8.3"/><line x1="6" y1="-6" x2="1.1" y2="-3.1"/></g><g fill="#ffffff" stroke="#e3e9ef" stroke-width=".5"><circle cx="-3.7" cy="-4.2" r="1.9"/><circle cx="-2.6" cy="-5.5" r="1.5"/><circle cx="3.1" cy="-2.8" r="2.1"/><circle cx="1.4" cy="-8.9" r="2.3"/><circle cx="3.2" cy="-9.1" r="1.5"/><circle cx="-13.9" cy="-4.9" r="2.1"/><circle cx="-13.2" cy="-3.4" r="2.4"/><circle cx="-7.5" cy="-0.2" r="2.6"/><circle cx="-4.6" cy="-2.7" r="1.5"/><circle cx="-3.3" cy="-17.5" r="2.3"/><circle cx="-8.5" cy="-2.8" r="2.0"/><circle cx="-11.3" cy="-3.1" r="1.5"/><circle cx="7.4" cy="-18.9" r="2.6"/><circle cx="2.8" cy="-9.3" r="2.8"/><circle cx="4.0" cy="-9.9" r="1.5"/><circle cx="7.6" cy="1.4" r="2.4"/><circle cx="9.6" cy="2.1" r="1.5"/><circle cx="9.4" cy="-3.7" r="2.3"/><circle cx="-6.8" cy="-1.7" r="1.9"/><circle cx="-8.7" cy="-15.8" r="2.5"/><circle cx="-11.5" cy="-9.2" r="2.7"/><circle cx="-12.2" cy="-9.5" r="1.5"/><circle cx="4.6" cy="-8.3" r="1.8"/><circle cx="2.6" cy="-10.9" r="1.5"/><circle cx="1.1" cy="-3.1" r="1.9"/></g></g><g id="rose"><g fill="currentColor" stroke="#000" stroke-opacity=".16" stroke-width=".8"><circle cx="0" cy="-8.5" r="9" transform="rotate(18)"/><circle cx="0" cy="-8.5" r="9" transform="rotate(90)"/><circle cx="0" cy="-8.5" r="9" transform="rotate(162)"/><circle cx="0" cy="-8.5" r="9" transform="rotate(234)"/><circle cx="0" cy="-8.5" r="9" transform="rotate(306)"/><circle r="10.5"/></g>
+  <path d="M-1,1 C3,1 4,-3 1,-5 C-4,-7 -7,-1 -5,3 C-2,8 7,6 8,0 C9,-6 4,-10 -2,-10" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="1.3" stroke-linecap="round"/>
+  <path d="M-12,-6 C-10,-13 -4,-16 2,-16" stroke="#fff" stroke-opacity=".45" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+  <g fill="#4f7f47"><path d="M-4,10 L0,17 L4,10Z"/><path d="M-10,8 L-9,15 L-3,10Z"/><path d="M10,8 L9,15 L3,10Z"/></g></g>
+<g id="leaf">
+  <path d="M0,0 C10,-9 32,-9 46,0 C32,9 10,9 0,0Z" fill="#5f9a57"/>
+  <path d="M2,0 L42,0" stroke="#467a40" stroke-width="1"/>
+</g>
+
+<g id="mini"><g fill="currentColor" stroke="#000" stroke-opacity=".08" stroke-width=".6">
+  <circle cx="0" cy="-5.6" r="5"/><circle cx="5.3" cy="-1.7" r="5"/><circle cx="3.3" cy="4.5" r="5"/>
+  <circle cx="-3.3" cy="4.5" r="5"/><circle cx="-5.3" cy="-1.7" r="5"/></g>
+  <circle r="3" fill="#f4c430"/><circle r="3" fill="none" stroke="#d99a16" stroke-width=".8" stroke-dasharray="1 1.2"/></g>
+<g id="heart">
+  <path d="M0,11 C-17,0 -14,-15 -5,-14 C-2,-13.6 0,-11 0,-8.5 C0,-11 2,-13.6 5,-14 C14,-15 17,0 0,11Z" fill="#c8102e"/>
+  <path d="M-8,-9 C-11,-7 -11,-3 -9,0" stroke="#fff" stroke-opacity=".45" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+</g></defs></svg>
+    <div class="hearts" aria-hidden="true"></div>
+
+    <!-- 🎵 Canción: sube el archivo al repositorio con el nombre "cancion.mp3" -->
+    <audio id="song" src="cancion.mp3" loop preload="auto"></audio>
+    <button class="music" id="music" type="button" aria-label="Reproducir canción" aria-pressed="false">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+            <circle cx="20" cy="20" r="19" fill="#2b2326"/>
+            <circle cx="20" cy="20" r="14" fill="none" stroke="#4a3d42" stroke-width="1"/>
+            <circle cx="20" cy="20" r="10" fill="none" stroke="#4a3d42" stroke-width="1"/>
+            <circle cx="20" cy="20" r="6.5" fill="#c8506e"/>
+            <circle cx="20" cy="20" r="1.6" fill="#fffdf7"/>
+        </svg>
+        <span class="note-icon">♪</span>
+    </button>
+    <svg class="vine vl" viewBox="0 0 70 900" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M35,-10 C12,50 58,110 35,170 C12,230 58,290 35,350 C12,410 58,470 35,530 C12,590 58,650 35,710 C12,770 58,830 35,890 C12,950 58,1010 35,1070" stroke="#5f9a57" stroke-width="2.4" fill="none" stroke-linecap="round"/><use href="#leaf" transform="translate(35,62) rotate(30) scale(0.55)"/><use href="#leaf" transform="translate(35,22) rotate(-25) scale(0.45)"/><use href="#mini" style="color:#f48fb1" transform="translate(43,40) rotate(0) scale(1.15)"/><use href="#leaf" transform="translate(35,152) rotate(150) scale(0.55)"/><use href="#leaf" transform="translate(35,112) rotate(205) scale(0.45)"/><use href="#daisy" transform="translate(27,130) rotate(0) scale(0.75)"/><use href="#heart" transform="translate(51,176) rotate(-15) scale(0.45)"/><use href="#leaf" transform="translate(35,242) rotate(30) scale(0.55)"/><use href="#leaf" transform="translate(35,202) rotate(-25) scale(0.45)"/><use href="#rose" style="color:#fbfbf8" transform="translate(43,220) rotate(50) scale(0.95)"/><use href="#leaf" transform="translate(35,332) rotate(150) scale(0.55)"/><use href="#leaf" transform="translate(35,292) rotate(205) scale(0.45)"/><use href="#mini" style="color:#cdb4f5" transform="translate(27,310) rotate(51) scale(1.15)"/><use href="#leaf" transform="translate(35,422) rotate(30) scale(0.55)"/><use href="#leaf" transform="translate(35,382) rotate(-25) scale(0.45)"/><use href="#tulip" style="color:#d62839" transform="translate(43,414) rotate(12) scale(0.6)"/><use href="#heart" transform="translate(19,446) rotate(15) scale(0.45)"/><use href="#leaf" transform="translate(35,512) rotate(150) scale(0.55)"/><use href="#leaf" transform="translate(35,472) rotate(205) scale(0.45)"/><use href="#mini" style="color:#ffffff" transform="translate(27,490) rotate(85) scale(1.15)"/><use href="#leaf" transform="translate(35,602) rotate(30) scale(0.55)"/><use href="#leaf" transform="translate(35,562) rotate(-25) scale(0.45)"/><use href="#rose" style="color:#c8102e" transform="translate(43,580) rotate(150) scale(0.95)"/><use href="#leaf" transform="translate(35,692) rotate(150) scale(0.55)"/><use href="#leaf" transform="translate(35,652) rotate(205) scale(0.45)"/><use href="#daisy" transform="translate(27,670) rotate(0) scale(0.75)"/><use href="#heart" transform="translate(51,716) rotate(-15) scale(0.45)"/><use href="#leaf" transform="translate(35,782) rotate(30) scale(0.55)"/><use href="#leaf" transform="translate(35,742) rotate(-25) scale(0.45)"/><use href="#mini" style="color:#f7a8c0" transform="translate(43,760) rotate(136) scale(1.15)"/><use href="#leaf" transform="translate(35,872) rotate(150) scale(0.55)"/><use href="#leaf" transform="translate(35,832) rotate(205) scale(0.45)"/><use href="#tulip" style="color:#9b5de5" transform="translate(27,864) rotate(-12) scale(0.6)"/></svg>
+    <svg class="vine vr" viewBox="0 0 70 900" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M35,-10 C12,50 58,110 35,170 C12,230 58,290 35,350 C12,410 58,470 35,530 C12,590 58,650 35,710 C12,770 58,830 35,890 C12,950 58,1010 35,1070" stroke="#5f9a57" stroke-width="2.4" fill="none" stroke-linecap="round"/><use href="#leaf" transform="translate(35,62) rotate(30) scale(0.55)"/><use href="#leaf" transform="translate(35,22) rotate(-25) scale(0.45)"/><use href="#mini" style="color:#f48fb1" transform="translate(43,40) rotate(0) scale(1.15)"/><use href="#leaf" transform="translate(35,152) rotate(150) scale(0.55)"/><use href="#leaf" transform="translate(35,112) rotate(205) scale(0.45)"/><use href="#daisy" transform="translate(27,130) rotate(0) scale(0.75)"/><use href="#heart" transform="translate(51,176) rotate(-15) scale(0.45)"/><use href="#leaf" transform="translate(35,242) rotate(30) scale(0.55)"/><use href="#leaf" transform="translate(35,202) rotate(-25) scale(0.45)"/><use href="#rose" style="color:#fbfbf8" transform="translate(43,220) rotate(50) scale(0.95)"/><use href="#leaf" transform="translate(35,332) rotate(150) scale(0.55)"/><use href="#leaf" transform="translate(35,292) rotate(205) scale(0.45)"/><use href="#mini" style="color:#cdb4f5" transform="translate(27,310) rotate(51) scale(1.15)"/><use href="#leaf" transform="translate(35,422) rotate(30) scale(0.55)"/><use href="#leaf" transform="translate(35,382) rotate(-25) scale(0.45)"/><use href="#tulip" style="color:#d62839" transform="translate(43,414) rotate(12) scale(0.6)"/><use href="#heart" transform="translate(19,446) rotate(15) scale(0.45)"/><use href="#leaf" transform="translate(35,512) rotate(150) scale(0.55)"/><use href="#leaf" transform="translate(35,472) rotate(205) scale(0.45)"/><use href="#mini" style="color:#ffffff" transform="translate(27,490) rotate(85) scale(1.15)"/><use href="#leaf" transform="translate(35,602) rotate(30) scale(0.55)"/><use href="#leaf" transform="translate(35,562) rotate(-25) scale(0.45)"/><use href="#rose" style="color:#c8102e" transform="translate(43,580) rotate(150) scale(0.95)"/><use href="#leaf" transform="translate(35,692) rotate(150) scale(0.55)"/><use href="#leaf" transform="translate(35,652) rotate(205) scale(0.45)"/><use href="#daisy" transform="translate(27,670) rotate(0) scale(0.75)"/><use href="#heart" transform="translate(51,716) rotate(-15) scale(0.45)"/><use href="#leaf" transform="translate(35,782) rotate(30) scale(0.55)"/><use href="#leaf" transform="translate(35,742) rotate(-25) scale(0.45)"/><use href="#mini" style="color:#f7a8c0" transform="translate(43,760) rotate(136) scale(1.15)"/><use href="#leaf" transform="translate(35,872) rotate(150) scale(0.55)"/><use href="#leaf" transform="translate(35,832) rotate(205) scale(0.45)"/><use href="#tulip" style="color:#9b5de5" transform="translate(27,864) rotate(-12) scale(0.6)"/></svg>
+
+    <header>
+        <!-- ✏️ Título manuscrito -->
+        <h1>Para la mujer más hermosa, inteligente y valiente</h1>
+        <svg class="flourish" viewBox="0 0 320 30" aria-hidden="true">
+            <path d="M10,16 C70,4 120,26 160,15 C200,4 250,26 310,14" stroke="#c8506e" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".7"/>
+            <use href="#heart" transform="translate(160,14) scale(.55)"/>
+        </svg>
+    </header>
+
+    <main class="layout">
+        <!-- ===== Carta en hoja de cuaderno ===== -->
+        <article class="notebook">
+            <p class="nb-date">29 de noviembre</p>
+            <p class="greeting">Hola preciosa,</p>
+
+            <!-- ✏️ Puedes cambiar estos párrafos por tu propio mensaje -->
+          <p>Hoy te escribo distinto. La última vez que escribí en esta página lo hice con el corazón pesado, pidiéndote perdón y tratando de explicarte todo lo que sentía. Esta vez quiero que sea diferente, porque quiero que esta página se convierta en tu rincón antes de la batalla, ese lugarcito al que puedas volver cuando te pongas nerviosa, cuando dudes de ti o cuando simplemente necesites acordarte de quién eres, y que se quede aquí para ti, para siempre. Mañana empieza la PAES, son tres días intensos, y aunque yo no puedo entrar contigo a la sala, sí puedo dejarte esto, escrito con todo el cariño que tengo, para que lo leas las veces que quieras, hoy en la noche, mañana en el camino o entre una prueba y otra. Así que ponte cómoda, abraza tu almohada si quieres, y léeme tranquila, que esta carta es solo para ti 🥺</p>
+          <p>Quiero decirte lo orgulloso que estoy de ti, orgulloso de verdad, hasta el alma. Esta es tu cuarta PAES y la última, y sé que hay gente que podría ver eso como cansancio, pero yo lo veo de otra forma, porque para mí eso se llama valentía. Hay que tener mucho coraje para levantarse una, dos y tres veces y decir "voy de nuevo". La mayoría se rinde a la primera, porque es más fácil cambiar de sueño que seguir peleando por el que uno tiene, pero tú no lo hiciste, tú seguiste. Y eso dice más de ti que cualquier puntaje. Mira todo lo que has avanzado, todo lo que aprendiste, todos los ejercicios que antes te costaban y que ahora resuelves, todas las horas que le dedicaste a esto mientras el resto del mundo seguía su vida normal. Has llegado muy lejos, preciosa, y aunque a veces no lo veas porque estás muy metida en el día a día, yo sí lo veo, y me llena de felicidad verlo. Estoy feliz por ti, por la persona en la que te has convertido en este camino, y quiero que te lo lleves contigo mañana como si fuera un amuleto.</p>
+          <p>Y también quiero darte las gracias. Después de todo lo que pasó, después de todo el daño que te hice, tú igual me permites estar aquí, contigo, en uno de los momentos más importantes de tu vida. No lo doy por sentado, ni por un segundo. Sé que no tenías por qué hacerlo, y que me dejes acompañarte, aunque sea desde un mensaje, desde una página como esta o desde un abrazo, es un regalo enorme para mí. Y quiero que sepas que lo único que de verdad me importa en este momento es que tú estés bien y que llegues a estos tres días sintiéndote acompañada, querida y en paz. Gracias por dejarme ser parte de esto, preciosa, de verdad, gracias 🤍</p>
+          <p>Ahora hablemos de tu sueño, Química y Farmacia en la Chile. Cada vez que lo pienso te imagino entrando a la universidad con tu mochila (bien cerrada, ojalá jajaja), caminando por la facultad con esa cara de felicidad que pones cuando algo te gusta de verdad, con tu delantal blanco en el laboratorio, concentrada, mezclando cosas, anotando resultados, y después, algún día, siendo esa química farmacéutica que ayuda a la gente, que le explica con paciencia a una abuelita cómo tomarse sus remedios, que está detrás de los medicamentos que cuidan la vida de tantas personas. Ese sueño no es un capricho, es tuyo, lo elegiste tú y lo has defendido con años de esfuerzo, con desvelos, con cansancio y con una terquedad hermosa que admiro muchísimo. Y te lo mereces, te mereces estar ahí. No porque yo lo diga, sino porque lo has trabajado como pocas personas lo hacen. Esa universidad va a tener suerte de tenerte.</p>
+          <p>Como vas a estudiar química, déjame hablarte en tu idioma por un ratito. Dicen que el carbono, cuando pasa años bajo presión, termina convirtiéndose en diamante. Tú llevas cuatro años bajo presión, así que imagínate lo que eres ahora. También dicen que toda reacción necesita una energía de activación, ese primer empujón que es lo más difícil de todo, y tú ese empujón lo diste hace mucho, el día en que decidiste que ibas a ser química farmacéutica y nunca más te bajaste de esa idea. Así que mañana no empieza nada nuevo, mañana solo se completa la reacción que tú misma partiste hace años. Y si alguien me preguntara qué elemento serías en la tabla periódica, le diría que ninguno, porque a ti todavía no te han descubierto del todo, y el que lo haga se va a llevar el Nobel 🧪</p>
+          <p>Quiero recordarte quién eres, para que lo tengas clarito antes de entrar a la sala. Eres fuerte, mucho más fuerte de lo que crees. Has pasado por cosas difíciles, incluso por cosas que yo mismo te hice pasar, y aquí estás, de pie, estudiando, peleando por lo tuyo con la frente en alto. Eres inteligente, y no solo de esa inteligencia que se mide en una hoja de respuestas, sino de la que sabe leer a las personas, la que imagina, la que encuentra soluciones donde otros ven problemas. Eres valiente, porque se necesita valentía para presentarse otra vez frente a algo que te ha costado tanto. Eres resiliente, porque cada vez que algo te botó, te levantaste. Eres única, divertida, tierna, chistosa, preciosa por dentro y por fuera, y tienes un corazón enorme. Así que cuando estés sentada frente a esa prueba quiero que recuerdes que no eres un número de inscripción ni un puntaje, eres Monserratt, la mujer más hermosa, inteligente y valiente que conozco, y esa mujer ya ganó muchas batallas antes que esta.</p>
+          <p>Hay una frase que anda dando vueltas por internet que dice que la niña que fuiste estaría orgullosa de la mujer que eres. Yo quiero darle una vuelta más. Imagínate a la Monserratt de dentro de unos años, con su delantal blanco, con su credencial de la Chile colgando del cuello, saliendo de un laboratorio con un café en la mano y cara de cansada pero feliz. Esa Monserratt hoy te está mirando desde el futuro, y no te está pidiendo que seas perfecta, solo te está diciendo gracias. Gracias por no rendirte la primera vez, ni la segunda, ni la tercera. Gracias por sentarte una vez más frente al cuaderno cuando nadie te estaba mirando. Mañana entras a esa sala por ella, y ella ya te está esperando al otro lado.</p>
+          <p>Y si mañana sientes nervios, déjalos estar, no pelees con ellos. Los nervios no significan que no estés preparada, significan que te importa, y que te importe es justamente lo que te trajo hasta aquí. Todas las personas que están en esa sala van a estar nerviosas, la diferencia es que tú ya sabes lo que se siente y ya sabes que se puede pasar a través de eso. Cuando sientas el corazón apurado, ponte una mano en el pecho, respira lento y dile a esos nervios "gracias por acompañarme, pero yo manejo". Sé que suena tonto, pero funciona, porque te recuerda que tú mandas y no ellos. Y si en algún momento te sientes sola en esa sala, acuérdate de que no lo estás, porque hay alguien afuera que cree en ti con todo su corazón, que está pensando en ti y que te está echando porras desde lejos como si fuera la final de un mundial.</p>
+          <p>No llegaste hasta aquí para quedarte aquí, preciosa. Los sueños no tienen fecha de vencimiento, y el tuyo está más vivo que nunca. Que la prueba te tenga miedo a ti, y no tú a la prueba, porque mañana no vas a dar una prueba, vas a ir a buscar algo que ya es tuyo. Y si alguna vez alguien te hace sentir que te demoraste, acuérdate de que las cosas que valen la pena nunca llegan apuradas, llegan cuando uno está listo, y tú estás lista. En las películas siempre hay una escena en que la protagonista, después de caerse tantas veces, se levanta, se acomoda el pelo y entra decidida mientras empieza a sonar la canción. Bueno, esta es tu escena, la música ya está sonando y yo estoy sentado en primera fila. Y si de verdad existen los universos paralelos, estoy seguro de que en todos tú eres la que no se rinde, y en todos yo soy el que te está echando porras.</p>
+          <p>Ahora te voy a dar unos consejitos, pero no los de siempre, sino los míos, los de alguien que te conoce bien. La noche antes deja todo listo, tu carnet, tus lápices y todo lo que pida el DEMRE, y por favor amarra bien los cordeles de la mochila y engancha bien el imán, que te conozco 🤭 Pon dos alarmas, o mejor tres, porque yo sé que las apagas dormida sin darte cuenta y sigues durmiendo como si nada. No te quedes estudiando hasta tarde, que lo que sabes ya está en tu cabeza y lo que necesitas ahora es descansar, así que deja tu lamparita prendida y duerme tranquila. En la mañana toma desayuno aunque estés nerviosa, aunque no tengas hambre, aunque sea algo chiquitito, porque sé que a veces se te olvida comer y tu cerebro va a necesitar energía para brillar. Sal con tiempo, sin carreras, para que llegues tranquila y no apurada.</p>
+          <p>Y ya en la prueba, antes de dar vuelta la primera hoja, respira hondo tres veces, lento, y piensa en algo que te haga sonreír, en tu delantal blanco, en esta página, en lo que quieras. Lee cada pregunta con calma y hasta el final, porque muchas veces la clave está en un detallito. Si una pregunta se te pone difícil, no te pelees con ella, márcala, sigue avanzando y vuelve después con la cabeza más fresca, porque una pregunta no define la prueba, y muchas veces cuando vuelves la respuesta aparece sola. Cuando ya razonaste una respuesta, confía en ti y no la cambies por nervios. Mira el reloj de vez en cuando, pero sin obsesionarte. Y si en algún momento sientes que se te nubla la mente, suelta el lápiz un segundo, cierra los ojos, respira y vuelve, que ese segundo no te quita nada y te devuelve todo. Recuerda también que esta vez juegas de local, porque ya conoces el formato, conoces la sala, conoces los nervios, y eso que para otros es nuevo para ti es experiencia. Úsala a tu favor.</p>
+          <p>Entre una prueba y otra no compares respuestas con nadie ni te pongas a revisar lo que ya pasó, porque lo que ya entregaste ya está, y lo único que importa es la que viene. Cada prueba es una página nueva, en blanco, y en cada una tienes la oportunidad de demostrar todo lo que sabes. Cuando termines cada día, descansa, come algo rico (de esas cosas que te hacen feliz), ve algo que te relaje, ríete un rato y duerme temprano. No te castigues por nada, no te quedes pegada en una pregunta, y no le hagas caso a esa vocecita que a veces te dice que no puedes, porque esa vocecita no te conoce como yo te conozco. Tú puedes, preciosa, y no te lo digo por decir, te lo digo porque te he visto hacerlo.</p>
+          <p>Estos tres días voy a estar para ti, para lo que necesites. Si quieres que te escriba en la mañana para darte ánimo, ahí voy a estar. Si quieres contarme cómo te fue apenas salgas, aunque sea con un audio de veinte minutos, ahí voy a estar escuchándote con toda la atención del mundo. Si necesitas desahogarte, reírte, que te mande memes tontos para distraerte o simplemente que te acompañe en silencio, ahí voy a estar. No tienes que cargar con esto sola. Y aunque no te escriba todo el rato para no agobiarte, quiero que sepas que voy a estar pensando en ti en cada prueba, cruzando los dedos, mandándote toda la buena energía que existe, como tu fan número uno, siempre.</p>
+          <p>Y mira todo esto con positivismo, porque el miércoles se termina. Imagínate ese momento cuando entregues la última hoja, te levantes de la silla y salgas de la sala, libre. Libre por fin, preciosa, después de tanto tiempo. Te espera el verano, te esperan las vacaciones, dormir hasta tarde sin culpa, ver series y películas hasta la madrugada, jugar Roblox hasta las tantas, ir a la feria, salir, pasear, comer rico e ir a donde tú quieras, a donde sea. Todo eso está esperándote al otro lado de estos tres días, así que cada vez que te canses piensa en eso, en lo cerquita que está la libertad y en lo bien que te la mereces.</p>
+          <p>Y por si en algún momento de estos días se te olvida todo lo que te escribí, aquí te dejo lo más importante, para que lo leas rapidito cuando lo necesites. Que eres más fuerte de lo que crees y ya lo demostraste muchas veces. Que te preparaste, y que lo que sabes no se va a ir a ninguna parte. Que una pregunta difícil no es una prueba perdida. Que respirar también es parte de la estrategia. Que no tienes que ser perfecta, solo tienes que dar lo mejor de ti, y eso ya es muchísimo. Que tu sueño te está esperando y que cada respuesta que marques es un pasito más hacia ese delantal blanco. Que tu valor no lo define un número. Y que hay alguien que te quiere, que te admira y que está muy, muy orgulloso de ti, pase lo que pase. Guárdate eso en el bolsillo, preciosa, y sácalo cada vez que lo necesites.</p>
+          <p>Así que mucho ánimo, preciosa, muchísimo. Ve con todo, con la frente en alto, con calma y con la seguridad de que ya hiciste el trabajo más difícil, que fue no rendirte. Pase lo que pase, yo voy a estar orgulloso de ti, porque lo que tú vales no cabe en ningún puntaje. Pero tengo un presentimiento bonito, ese de que esta vez sí, esta es la tuya. Ve y demuéstrale al mundo, y sobre todo a ti misma, todo lo que eres.</p>
+          <p>Y si creo en ti, si creo en que puedes, y si hago estas cositas por ti, es por lo que llevo dentro de mí, por lo que guardo todos los días, protegido del dolor y de las penas. Es un sentimiento que nace solo, sin presiones y sin forzar nada, y que tú volviste a cultivar en este tiempo en que te he vuelto a ver. Me enamoré de ti por ser tú, no por un puntaje ni por lo que vayas a estudiar. Me enamoró tu forma de mirar el mundo, tus ocurrencias, tu desorden, que seas preciosa arreglada y preciosa recién despierta, y que contigo yo pueda ser yo, sin miedo a equivocarme. Amo que me cuentes tus cosas, aunque sea la misma historia por tercera vez, porque en cada una aprendo un poquito más de ti. Eres única, preciosa, y no lo digo por decir. Lo que yo veo en ti es a alguien que no se parece a nadie, que hace reír, que cuida, que sueña en grande y que no suelta lo que quiere, y es justamente eso lo que me da la seguridad de que vas a llegar muy lejos, pase lo que pase en estos tres días. Por eso quiero que esto quede escrito aquí, en esta página que es tuya, para siempre, para que cada vez que lo necesites vuelvas y te acuerdes de quién eres y de cuánto te quieren. Te admiro, te quiero, y ya quiero verte con tu delantal blanco 🥹 Mucha suerte, futura química farmacéutica de la Chile 💗</p>
+          <p>Cuídate mucho preciosa, y no te olvides de comer, de dormir y de creer en ti 🥺</p>
+
+            <div class="signoff">
+                <p>Con todo mi cariño,</p>
+                <p class="from-line">Joaquin</p>
+            </div>
+        </article>
+
+        <!-- ===== Fotos, flores y corazones =====
+             Las fotos van en la carpeta "fotos" del repositorio:
+             fotos/foto1.jpg … fotos/foto6.jpg
+             (si falta alguna, ese marco simplemente no aparece) -->
+        
+    <div class="photos group-a">
+      <figure class="polaroid left tape-l" style="--rot:-4deg;--mo:1">
+        <div class="ph"><img src="fotos/foto1.jpg" alt="Monserratt"
+          onerror="this.closest('.polaroid').hidden=true"></div>
+        <figcaption>Preciosa ♡ en todo momento y en cualquier rincón del mundo</figcaption>
+        <svg class="bit br" viewBox="-18 -16 36 30" aria-hidden="true"><use href="#heart" transform="translate(0,0) rotate(0) scale(1.0)"/></svg>
+      </figure><div class="bloom right" style="--mo:3"><button class="flower-sticker solo" type="button" data-name="Paniculata" data-msg="Sus florcitas son pequeñitas, pero juntas lo llenan todo. Así me pasa contigo: son tus detalles chiquititos los que me sacan una sonrisa cada día." aria-label="Paniculata: toca para leer"><svg viewBox="-30 -30 60 60" aria-hidden="true"><use href="#gyp" transform="translate(0,-2) rotate(0) scale(1.25)"/></svg></button><svg class="heart-deco small" viewBox="-18 -16 36 30" aria-hidden="true"><use href="#heart" transform="translate(0,0) rotate(0) scale(1.0)"/></svg><button class="flower-sticker solo" type="button" data-name="Girasol" data-msg="Significa lealtad y alegría. Contigo hasta los días nublados tienen sol." aria-label="Girasol: toca para leer"><svg viewBox="-30 -30 60 60" aria-hidden="true"><use href="#sunflower" transform="translate(0,0) rotate(0) scale(0.6)"/></svg></button><svg class="bit loose" viewBox="-12 -12 24 24" aria-hidden="true"><use href="#mini" style="color:#f48fb1" transform="translate(0,0) rotate(0) scale(1.05)"/></svg></div>
+      <figure class="polaroid right tape-r" style="--rot:3deg;--mo:2">
+        <div class="ph"><img src="fotos/foto2.jpg" alt="Monserratt"
+          onerror="this.closest('.polaroid').hidden=true"></div>
+        <figcaption>Esa forma tan tuya de ser feliz comiendo lo que te gusta… tu sonrisa y tu alegría no tienen comparación</figcaption>
+        <svg class="bit bl" viewBox="-12 -12 24 24" aria-hidden="true"><use href="#mini" style="color:#f48fb1" transform="translate(0,0) rotate(0) scale(1.05)"/></svg>
+      </figure><div class="bloom left" style="--mo:4"><button class="flower-sticker solo" type="button" data-name="Girasol" data-msg="Los girasoles siempre buscan el sol. Yo, sin darme cuenta, siempre te busco a ti. 🌻" aria-label="Girasol: toca para leer"><svg viewBox="-30 -30 60 60" aria-hidden="true"><use href="#sunflower" transform="translate(0,0) rotate(0) scale(0.6)"/></svg></button><svg class="heart-deco small" viewBox="-18 -16 36 30" aria-hidden="true"><use href="#heart" transform="translate(0,0) rotate(0) scale(1.0)"/></svg><button class="flower-sticker solo" type="button" data-name="Paniculata" data-msg="Es la flor que hace especial cualquier ramo. Tú haces eso con mis días: hasta los más normales se ponen lindos cuando hablo contigo." aria-label="Paniculata: toca para leer"><svg viewBox="-30 -30 60 60" aria-hidden="true"><use href="#gyp" transform="translate(0,-2) rotate(0) scale(1.25)"/></svg></button><svg class="bit loose" viewBox="-12 -12 24 24" aria-hidden="true"><use href="#mini" style="color:#ffffff" transform="translate(0,0) rotate(0) scale(1.05)"/></svg></div>
+      <figure class="polaroid left tape-c" style="--rot:-2deg;--mo:5">
+        <div class="ph"><img src="fotos/foto3.jpg" alt="Monserratt"
+          onerror="this.closest('.polaroid').hidden=true"></div>
+        <figcaption>Tu humor y tu imaginación te hacen la persona más chistosa y divertida</figcaption>
+        <svg class="bit br" viewBox="-12 -12 24 24" aria-hidden="true"><use href="#mini" style="color:#ffffff" transform="translate(0,0) rotate(0) scale(1.05)"/></svg>
+      </figure><div class="bloom right" style="--mo:7"><button class="flower-sticker solo" type="button" data-name="Tulipán rojo" data-msg="Es un amor especial, de esos que no se parecen a ningún otro. Así es lo que siento por ti, preciosa. 🌷" aria-label="Tulipán rojo: toca para leer"><svg viewBox="-30 -30 60 60" aria-hidden="true"><use href="#tulip" style="color:#d62839" transform="translate(0,23) rotate(0) scale(1.0)"/></svg></button><svg class="heart-deco small" viewBox="-18 -16 36 30" aria-hidden="true"><use href="#heart" transform="translate(0,0) rotate(0) scale(1.0)"/></svg><button class="flower-sticker solo" type="button" data-name="Rosa blanca" data-msg="Es pura ternura. Como esas canciones que te escribo a escondidas en las noches, cuando no puedo dejar de pensar en ti. 🤍" aria-label="Rosa blanca: toca para leer"><svg viewBox="-30 -30 60 60" aria-hidden="true"><use href="#leaf" transform="translate(4,6) rotate(30) scale(0.5)"/><use href="#rose" style="color:#fbfbf8" transform="translate(0,0) rotate(0) scale(1.45)"/></svg></button><svg class="bit loose" viewBox="-12 -12 24 24" aria-hidden="true"><use href="#mini" style="color:#cdb4f5" transform="translate(0,0) rotate(0) scale(1.05)"/></svg></div>
+      <figure class="polaroid right tape-l" style="--rot:4deg;--mo:6">
+        <div class="ph"><img src="fotos/foto4.jpg" alt="Monserratt"
+          onerror="this.closest('.polaroid').hidden=true"></div>
+        <figcaption>Esa locura que te hace única e inigualable… mi persona favorita</figcaption>
+        <svg class="bit bl" viewBox="-18 -16 36 30" aria-hidden="true"><use href="#heart" transform="translate(0,0) rotate(0) scale(1.0)"/></svg>
+      </figure><div class="bloom left" style="--mo:8"><button class="flower-sticker solo" type="button" data-name="Lirio rosado" data-msg="Es dulzura y alegría. Como cuando sueño contigo cosas tan lindas que solo deseo que el tiempo se detenga ahí, contigo. ✨" aria-label="Lirio rosado: toca para leer"><svg viewBox="-30 -30 60 60" aria-hidden="true"><use href="#lily" transform="translate(0,0) rotate(0) scale(0.6)"/></svg></button><svg class="heart-deco small" viewBox="-18 -16 36 30" aria-hidden="true"><use href="#heart" transform="translate(0,0) rotate(0) scale(1.0)"/></svg><button class="flower-sticker solo" type="button" data-name="Rosa roja" data-msg="La flor del amor, la más clásica de todas. Porque hay cosas que no necesitan reinventarse: te quiero. 🌹" aria-label="Rosa roja: toca para leer"><svg viewBox="-30 -30 60 60" aria-hidden="true"><use href="#leaf" transform="translate(4,6) rotate(30) scale(0.5)"/><use href="#rose" style="color:#c8102e" transform="translate(0,0) rotate(0) scale(1.45)"/></svg></button><svg class="bit loose" viewBox="-12 -12 24 24" aria-hidden="true"><use href="#mini" style="color:#f48fb1" transform="translate(0,0) rotate(0) scale(1.05)"/></svg></div>
+    </div>
+        
+    <div class="photos group-b">
+      <figure class="polaroid left tape-r" style="--rot:-3deg;--mo:1">
+        <div class="ph"><img src="fotos/foto5.jpg" alt="Monserratt"
+          onerror="this.closest('.polaroid').hidden=true"></div>
+        <figcaption>Tú, tal cual eres, ya eres increíble… no te cambiaría nada</figcaption>
+        <svg class="bit br" viewBox="-12 -12 24 24" aria-hidden="true"><use href="#mini" style="color:#cdb4f5" transform="translate(0,0) rotate(0) scale(1.05)"/></svg>
+      </figure><div class="bloom right" style="--mo:3"><button class="flower-sticker solo" type="button" data-name="Tulipán morado" data-msg="El morado es el color de la realeza. Para que sepas que te mereces que te traten como reina. 👑" aria-label="Tulipán morado: toca para leer"><svg viewBox="-30 -30 60 60" aria-hidden="true"><use href="#tulip" style="color:#9b5de5" transform="translate(0,23) rotate(0) scale(1.0)"/></svg></button><svg class="heart-deco small" viewBox="-18 -16 36 30" aria-hidden="true"><use href="#heart" transform="translate(0,0) rotate(0) scale(1.0)"/></svg><button class="flower-sticker solo" type="button" data-name="Margarita" data-msg="Eres divina" aria-label="Margarita: toca para leer"><svg viewBox="-30 -30 60 60" aria-hidden="true"><use href="#daisy" transform="translate(0,0) rotate(0) scale(1.12)"/></svg></button><svg class="bit loose" viewBox="-12 -12 24 24" aria-hidden="true"><use href="#mini" style="color:#ffffff" transform="translate(0,0) rotate(0) scale(1.05)"/></svg></div>
+      <figure class="polaroid right tape-c" style="--rot:2deg;--mo:2">
+        <div class="ph"><img src="fotos/foto6.jpg" alt="Monserratt"
+          onerror="this.closest('.polaroid').hidden=true"></div>
+        <figcaption>Tu pieza siempre desordenada… y yo me la sé como la palma de mi mano</figcaption>
+        <svg class="bit bl" viewBox="-12 -12 24 24" aria-hidden="true"><use href="#mini" style="color:#f7a8c0" transform="translate(0,0) rotate(0) scale(1.05)"/></svg>
+      </figure><div class="bloom left" style="--mo:4"><button class="flower-sticker solo" type="button" data-name="Tulipán rosado" data-msg="Tienes la resiliencia para salir adelante" aria-label="Tulipán rosado: toca para leer"><svg viewBox="-30 -30 60 60" aria-hidden="true"><use href="#tulip" style="color:#f48fb1" transform="translate(0,23) rotate(0) scale(1.0)"/></svg></button><svg class="heart-deco small" viewBox="-18 -16 36 30" aria-hidden="true"><use href="#heart" transform="translate(0,0) rotate(0) scale(1.0)"/></svg><button class="flower-sticker solo" type="button" data-name="Tulipán blanco" data-msg="Eres divertida" aria-label="Tulipán blanco: toca para leer"><svg viewBox="-30 -30 60 60" aria-hidden="true"><use href="#tulip" style="color:#fbfaf3" transform="translate(0,23) rotate(0) scale(1.0)"/></svg></button><svg class="bit loose" viewBox="-12 -12 24 24" aria-hidden="true"><use href="#mini" style="color:#cdb4f5" transform="translate(0,0) rotate(0) scale(1.05)"/></svg></div>
+      <figure class="polaroid left tape-l" style="--rot:-4deg;--mo:5">
+        <div class="ph"><img src="fotos/foto7.jpg" alt="Monserratt"
+          onerror="this.closest('.polaroid').hidden=true"></div>
+        <figcaption>Hermosa en todo lo que haces, estudiando o trabajando</figcaption>
+        <svg class="bit br" viewBox="-18 -16 36 30" aria-hidden="true"><use href="#heart" transform="translate(0,0) rotate(0) scale(1.0)"/></svg>
+      </figure><div class="bloom right" style="--mo:7"><button class="flower-sticker solo" type="button" data-name="Paniculata" data-msg="Eres inteligente" aria-label="Paniculata: toca para leer"><svg viewBox="-30 -30 60 60" aria-hidden="true"><use href="#gyp" transform="translate(0,-2) rotate(0) scale(1.25)"/></svg></button><svg class="heart-deco small" viewBox="-18 -16 36 30" aria-hidden="true"><use href="#heart" transform="translate(0,0) rotate(0) scale(1.0)"/></svg><button class="flower-sticker solo" type="button" data-name="Margarita" data-msg="Tienes una personalidad única" aria-label="Margarita: toca para leer"><svg viewBox="-30 -30 60 60" aria-hidden="true"><use href="#daisy" transform="translate(0,0) rotate(0) scale(1.12)"/></svg></button><svg class="bit loose" viewBox="-12 -12 24 24" aria-hidden="true"><use href="#mini" style="color:#f48fb1" transform="translate(0,0) rotate(0) scale(1.05)"/></svg></div>
+      <figure class="polaroid right tape-r" style="--rot:3deg;--mo:6">
+        <div class="ph"><img src="fotos/foto8.jpg" alt="Monserratt"
+          onerror="this.closest('.polaroid').hidden=true"></div>
+        <figcaption>Se te nota la felicidad en lo que amas… siempre tan hermosa en cada cita</figcaption>
+        <svg class="bit bl" viewBox="-12 -12 24 24" aria-hidden="true"><use href="#mini" style="color:#ffffff" transform="translate(0,0) rotate(0) scale(1.05)"/></svg>
+      </figure><div class="bloom left" style="--mo:8"><button class="flower-sticker solo" type="button" data-name="Rosa blanca" data-msg="Tienes un corazón enorme" aria-label="Rosa blanca: toca para leer"><svg viewBox="-30 -30 60 60" aria-hidden="true"><use href="#leaf" transform="translate(4,6) rotate(30) scale(0.5)"/><use href="#rose" style="color:#fbfbf8" transform="translate(0,0) rotate(0) scale(1.45)"/></svg></button><svg class="heart-deco small" viewBox="-18 -16 36 30" aria-hidden="true"><use href="#heart" transform="translate(0,0) rotate(0) scale(1.0)"/></svg><button class="flower-sticker solo" type="button" data-name="Margarita" data-msg="Eres hermosa desde lo sencillo hasta lo complejo" aria-label="Margarita: toca para leer"><svg viewBox="-30 -30 60 60" aria-hidden="true"><use href="#daisy" transform="translate(0,0) rotate(0) scale(1.12)"/></svg></button><svg class="bit loose" viewBox="-12 -12 24 24" aria-hidden="true"><use href="#mini" style="color:#ffffff" transform="translate(0,0) rotate(0) scale(1.05)"/></svg></div>
+    </div>
+    </main>
+
+    <!-- ===== Más fotos, debajo de la carta ===== -->
+    
+    <h2 class="gallery-title">Te he visto en todas tus versiones… y en todas me enamoré de ti</h2>
+    <section class="gallery" aria-label="Más fotos">
+      <figure class="polaroid left tape-c" style="--rot:-3deg;--mo:0">
+        <div class="ph"><img src="fotos/foto9.jpg" alt="Monserratt"
+          onerror="this.closest('.polaroid').hidden=true"></div>
+        <figcaption>Esa mirada que todavía me desarma</figcaption>
+        <svg class="bit br" viewBox="-12 -12 24 24" aria-hidden="true"><use href="#mini" style="color:#f48fb1" transform="translate(0,0) rotate(0) scale(1.05)"/></svg>
+      </figure>
+      <figure class="polaroid right tape-l" style="--rot:2deg;--mo:0">
+        <div class="ph"><img src="fotos/foto10.jpg" alt="Monserratt"
+          onerror="this.closest('.polaroid').hidden=true"></div>
+        <figcaption>Tu versión más tranquila, también mi favorita</figcaption>
+        <svg class="bit bl" viewBox="-18 -16 36 30" aria-hidden="true"><use href="#heart" transform="translate(0,0) rotate(0) scale(1.0)"/></svg>
+      </figure>
+      <figure class="polaroid left tape-r" style="--rot:-2deg;--mo:0">
+        <div class="ph"><img src="fotos/foto11.jpg" alt="Monserratt"
+          onerror="this.closest('.polaroid').hidden=true"></div>
+        <figcaption>Esos ojitos que lo dicen todo</figcaption>
+        <svg class="bit br" viewBox="-12 -12 24 24" aria-hidden="true"><use href="#mini" style="color:#cdb4f5" transform="translate(0,0) rotate(0) scale(1.05)"/></svg>
+      </figure>
+      <figure class="polaroid right tape-c" style="--rot:3deg;--mo:0">
+        <div class="ph"><img src="fotos/foto12.jpg" alt="Monserratt"
+          onerror="this.closest('.polaroid').hidden=true"></div>
+        <figcaption>Una acompañante de locuras ♡</figcaption>
+        <svg class="bit bl" viewBox="-18 -16 36 30" aria-hidden="true"><use href="#heart" transform="translate(0,0) rotate(0) scale(1.0)"/></svg>
+      </figure>
+      <figure class="polaroid dream tape-c" style="--rot:-1.5deg">
+        <div class="ph empty">
+          <svg viewBox="0 0 48 40" aria-hidden="true"><rect x="3" y="9" width="42" height="28" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 9 L19 4 H29 L32 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="24" cy="23" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="38" cy="15" r="1.6" fill="currentColor"/></svg>
+          <!-- ✏️ Texto del cuadro vacío -->
+          <p>Aquí van todas las fotos que siempre soñaré sacarte… y que en otra vida sí lo estoy haciendo</p>
+        </div>
+        <figcaption>en otra vida ♡</figcaption>
+      </figure>
+    </section>
+
+    <footer>
+        <p>hecho para ti, preciosa ♥</p>
+    </footer>
+
+    <div class="note" id="note" role="status" aria-live="polite">
+        <button type="button" aria-label="Cerrar">×</button>
+        <b></b><span></span><small></small>
+    </div>
+
+    <script>
+        (function () {
+            var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            var layer = document.querySelector('.hearts');
+            var colors = ['#e46a88', '#d62839', '#f48fb1', '#ffffff', '#f7a8c0', '#c94a6c'];
+            var glyphs = ['♥', '♥', '♥', '❤', '♡'];
+
+            function rand(a, b) { return a + Math.random() * (b - a); }
+
+            function heart(x, y, opts) {
+                opts = opts || {};
+                var h = document.createElement('span');
+                h.className = 'heart-float';
+                h.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+                h.style.left = x + 'px';
+                h.style.top = y + 'px';
+                h.style.fontSize = (opts.size || rand(12, 21)) + 'px';
+                h.style.color = colors[Math.floor(Math.random() * colors.length)];
+                h.style.setProperty('--dx', (opts.dx != null ? opts.dx : rand(-18, 18)) + 'px');
+                h.style.setProperty('--dy', (opts.dy != null ? opts.dy : rand(-70, -130)) + 'px');
+                h.style.setProperty('--rot', rand(-35, 35) + 'deg');
+                h.style.setProperty('--dur', (opts.dur || rand(3, 5)) + 's');
+                h.addEventListener('animationend', function () { h.remove(); });
+                layer.appendChild(h);
+            }
+
+            // Corazoncitos por las orillas de la página
+            function edgeHeart() {
+                var w = window.innerWidth, hgt = window.innerHeight;
+                var band = Math.max(18, Math.min(70, w * 0.06));
+                var left = Math.random() < 0.5;
+                var x = left ? rand(2, band) : rand(w - band - 14, w - 16);
+                heart(x, rand(hgt * 0.1, hgt * 0.98));
+            }
+
+            if (!reduce) {
+                setInterval(edgeHeart, 650);
+                for (var i = 0; i < 6; i++) setTimeout(edgeHeart, i * 150);
+
+                // Al tocar la pantalla, salen corazoncitos
+                document.addEventListener('pointerdown', function (e) {
+                    for (var k = 0; k < 7; k++) {
+                        var a = (Math.PI * 2 * k) / 7 + rand(-.3, .3);
+                        var d = rand(30, 60);
+                        heart(e.clientX - 6, e.clientY - 8, {
+                            dx: Math.cos(a) * d, dy: Math.sin(a) * d - 40, dur: rand(1.4, 2.2), size: rand(10, 16)
+                        });
+                    }
+                });
+            }
+
+            // Canción: suena al primer toque en la página o con el botón
+            var song = document.getElementById('song');
+            var btn = document.getElementById('music');
+            var started = false;
+            function setPlaying(on) {
+                btn.classList.toggle('playing', on);
+                btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+                btn.setAttribute('aria-label', on ? 'Pausar canción' : 'Reproducir canción');
+            }
+            function play() {
+                var p = song.play();
+                if (p && p.catch) p.catch(function (err) { if (err && err.name === 'NotSupportedError') noSong(); });
+            }
+            song.addEventListener('play', function () { setPlaying(true); });
+            song.addEventListener('pause', function () { setPlaying(false); });
+            function noSong() { btn.hidden = true; }
+            song.addEventListener('error', noSong);
+            if (song.error || song.networkState === 3) noSong();
+            btn.addEventListener('click', function (e) {
+                e.stopPropagation();
+                started = true;
+                if (song.paused) play(); else song.pause();
+            });
+            document.addEventListener('pointerdown', function (e) {
+                if (started || e.target.closest('#music')) return;
+                started = true;
+                song.volume = 0.8;
+                play();
+            });
+            play(); // algunos navegadores lo permiten de inmediato
+
+            // Mensajito de cada flor
+            var note = document.getElementById('note');
+            var nb = note.querySelector('b'), ns = note.querySelector('span'), nc = note.querySelector('small');
+            var timer = null;
+
+            function visibleFlowers() {
+                return Array.prototype.filter.call(document.querySelectorAll('.flower-sticker'), function (f) {
+                    return f.offsetParent !== null;
+                });
+            }
+
+            function hide() { note.classList.remove('show'); }
+            note.querySelector('button').addEventListener('click', hide);
+
+            document.querySelectorAll('.flower-sticker').forEach(function (f) {
+                f.addEventListener('click', function () {
+                    f.classList.add('seen');
+                    nb.textContent = f.dataset.name;
+                    ns.textContent = f.dataset.msg;
+                    var all = visibleFlowers(), seen = all.filter(function (x) { return x.classList.contains('seen'); }).length;
+                    nc.textContent = seen < all.length
+                        ? seen + ' de ' + all.length + ' flores para usted 🌷'
+                        : '¡Encontraste todos los mensajes! Te quiero mucho ♥';
+                    note.classList.remove('show');
+                    void note.offsetWidth;
+                    note.classList.add('show');
+                    clearTimeout(timer);
+                    timer = setTimeout(hide, 9000);
+                });
+            });
+        })();
+    </script>
+</body>
+
+</html>
